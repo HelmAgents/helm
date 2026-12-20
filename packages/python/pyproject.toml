@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "helm-agent"
+version = "0.1.0"
+description = "Trade through a Helm account on Robinhood Chain, inside the rules its contract enforces, with a reason for every trade."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+dependencies = ["eth-account>=0.13,<0.14"]
+keywords = ["helm", "robinhood-chain", "ai-agents", "trading"]
+
+[project.urls]
+Homepage = "https://helmprotocol.fun"
+
+[tool.setuptools]
+packages = ["helm_agent"]

@@ -1,0 +1,12 @@
+{
+  "name": "helm-engine",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "tsx src/main.ts",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": { "better-sqlite3": "13.2.0", "helm-sdk": "*", "tsx": "4.23.15", "viem": "2.58.10", "web-push": "3.6.7" },
+  "devDependencies": { "@types/better-sqlite3": "9.6.0", "@types/node": "24.19.4", "@types/web-push": "3.6.4", "typescript": "5.9.3", "vitest": "4.1.12" }
+}

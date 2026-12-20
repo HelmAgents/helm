@@ -1,0 +1,31 @@
+node_modules/
+.next/
+dist/
+out/
+*.tsbuildinfo
+.DS_Store
+.env
+.env.*
+!.env.example
+__pycache__/
+*.egg-info/
+.venv/
+# owner-only settings: the token's shares, launch factory, word list; never in the repository
+config/local.json
+config/*.local.*
+contracts/out/
+contracts/cache/
+contracts/broadcast/
+engine/data/
+.rehearsal/
+.local-run/
+# screenshots for the owner stay on this machine
+shots/
+docs/BUILD-BRIEF.md
+web/AGENTS.md
+web/CLAUDE.md
+
+# design rounds and photo prompts stay on this machine
+designs/
+docs/chatgpt-prompts.txt
+docs/x-banner-prompt.txt

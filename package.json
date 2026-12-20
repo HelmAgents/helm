@@ -1,0 +1,14 @@
+{
+  "name": "helm-monorepo",
+  "private": true,
+  "type": "module",
+  "workspaces": ["packages/sdk", "packages/mcp", "engine", "web"],
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "build": "npm run build -w packages/sdk && npm run build -w packages/mcp",
+    "test": "node --test scripts/words.test.mjs && npm run test --workspaces --if-present",
+    "test:words": "node --test scripts/words.test.mjs",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "abis": "node scripts/sync-abis.mjs"
+  }
+}

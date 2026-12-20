@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="470" viewBox="0 0 1200 470" role="img" aria-label="How a trade passes through a Helm account">
+  <rect width="1200" height="470" rx="16" fill="#08131D"/>
+  <text x="36" y="48" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" letter-spacing="2.4" fill="#A7AFA9">EVERY TRADE, CHECKED BY THE CONTRACT</text>
+  <path d="M36 62 h18 l-4 6 l4 6 h-18 z" fill="#E0463B" transform="translate(0,-30) scale(1)" opacity="0"/>
+  <g transform="translate(36,92)"><rect width="270" height="252" rx="12" fill="#0F2232" stroke="#24384A"/>
+  <text x="24" y="38" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" letter-spacing="2" fill="#A7AFA9">YOUR AI</text>
+  <text x="24" y="72" font-family="Georgia, 'Times New Roman', serif" font-size="26" fill="#E7DCC6">Any agent</text></g>
+  <text x="60" y="200" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#E7DCC6">Claude</text><text x="180" y="200" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#E7DCC6">ChatGPT</text><text x="60" y="228" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#E7DCC6">Cursor</text><text x="180" y="228" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#E7DCC6">Codex</text><text x="60" y="256" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#E7DCC6">Grok</text><text x="180" y="256" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#E7DCC6">your bot</text>
+  <g transform="translate(60,272)"><rect width="222" height="46" rx="8" fill="#0C1C2A" stroke="#24384A"/>
+  <text x="16" y="20" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" letter-spacing="1.6" fill="#74838C">AGENT KEY</text>
+  <text x="16" y="37" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#E7DCC6">can ask for a swap, nothing else</text></g>
+  <path d="M306 218 H 404" stroke="#E7DCC6" stroke-width="1.8"/><path d="M398 212 l8 6 l-8 6" fill="none" stroke="#E7DCC6" stroke-width="1.8"/>
+  <text x="355" y="206" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" letter-spacing="1.5" fill="#A7AFA9">SWAP</text>
+  <g transform="translate(412,72)"><rect width="388" height="292" rx="14" fill="#0F2232" stroke="#E7DCC6" stroke-width="1.4"/>
+  <text x="24" y="38" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" letter-spacing="2" fill="#E0463B">HELM ACCOUNT</text>
+  <text x="24" y="66" font-family="Georgia, 'Times New Roman', serif" font-size="24" fill="#E7DCC6">Your rules, on chain</text></g>
+  
+  <g transform="translate(436,186)"><rect x="0" y="-11" width="12" height="12" rx="2" fill="none" stroke="#77AFCB" stroke-width="1.6"/><path d="M2.6 -5.2 l2.6 2.6 l4.4 -5" fill="none" stroke="#77AFCB" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="24" y="0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#E7DCC6">Per trade, per day and per week limits</text></g>
+  <g transform="translate(436,216)"><rect x="0" y="-11" width="12" height="12" rx="2" fill="none" stroke="#77AFCB" stroke-width="1.6"/><path d="M2.6 -5.2 l2.6 2.6 l4.4 -5" fill="none" stroke="#77AFCB" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="24" y="0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#E7DCC6">Token list, copied stock symbols refused</text></g>
+  <g transform="translate(436,246)"><rect x="0" y="-11" width="12" height="12" rx="2" fill="none" stroke="#77AFCB" stroke-width="1.6"/><path d="M2.6 -5.2 l2.6 2.6 l4.4 -5" fill="none" stroke="#77AFCB" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="24" y="0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#E7DCC6">Minimum output inside your slippage cap</text></g>
+  <g transform="translate(436,276)"><rect x="0" y="-11" width="12" height="12" rx="2" fill="none" stroke="#77AFCB" stroke-width="1.6"/><path d="M2.6 -5.2 l2.6 2.6 l4.4 -5" fill="none" stroke="#77AFCB" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="24" y="0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#E7DCC6">Active hours and a gap between trades</text></g>
+  <g transform="translate(436,306)"><rect x="0" y="-11" width="12" height="12" rx="2" fill="none" stroke="#77AFCB" stroke-width="1.6"/><path d="M2.6 -5.2 l2.6 2.6 l4.4 -5" fill="none" stroke="#77AFCB" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="24" y="0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#E7DCC6">Sell check before buying a new token</text></g>
+  <g transform="translate(436,336)"><rect x="0" y="-11" width="12" height="12" rx="2" fill="none" stroke="#77AFCB" stroke-width="1.6"/><path d="M2.6 -5.2 l2.6 2.6 l4.4 -5" fill="none" stroke="#77AFCB" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="24" y="0" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#E7DCC6">Account open, not frozen</text></g>
+  
+  <path d="M800 218 C 840 218, 846 116, 880 116" fill="none" stroke="#77AFCB" stroke-width="1.8"/>
+  <circle cx="880" cy="116" r="3.5" fill="#77AFCB"/>
+  <g transform="translate(892,72)"><rect width="270" height="88" rx="10" fill="#0F2232" stroke="#24384A"/><rect width="4" height="88" rx="2" fill="#77AFCB"/>
+  <text x="22" y="30" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" letter-spacing="2" fill="#77AFCB">RUNS</text>
+  <text x="22" y="54" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#E7DCC6">Router pays the output</text><text x="22" y="74" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#A7AFA9">back to the account</text></g>
+  <path d="M800 218 C 840 218, 846 216, 880 216" fill="none" stroke="#E7DCC6" stroke-width="1.8"/>
+  <circle cx="880" cy="216" r="3.5" fill="#E7DCC6"/>
+  <g transform="translate(892,172)"><rect width="270" height="88" rx="10" fill="#0F2232" stroke="#24384A"/><rect width="4" height="88" rx="2" fill="#E7DCC6"/>
+  <text x="22" y="30" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" letter-spacing="2" fill="#E7DCC6">OVER A LIMIT</text>
+  <text x="22" y="54" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#E7DCC6">Waits on chain for</text><text x="22" y="74" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#A7AFA9">the owner's tap</text></g>
+  <path d="M800 218 C 840 218, 846 316, 880 316" fill="none" stroke="#E0463B" stroke-width="1.8"/>
+  <circle cx="880" cy="316" r="3.5" fill="#E0463B"/>
+  <g transform="translate(892,272)"><rect width="270" height="88" rx="10" fill="#0F2232" stroke="#24384A"/><rect width="4" height="88" rx="2" fill="#E0463B"/>
+  <text x="22" y="30" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" letter-spacing="2" fill="#E0463B">BREAKS A RULE</text>
+  <text x="22" y="54" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#E7DCC6">Refused before any</text><text x="22" y="74" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#A7AFA9">gas is spent</text></g>
+  <g transform="translate(36,392)"><rect width="1128" height="50" rx="10" fill="#E7DCC6"/>
+  <path d="M22 18 h18 l-4.5 7 l4.5 7 h-18 z" fill="#E0463B"/>
+  <text x="54" y="31" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" letter-spacing="2" fill="#08131D">WITHDRAW</text>
+  <text x="160" y="31" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#08131D">Only ever to the owner's wallet. Freeze at any time, emergency withdraw even when frozen.</text></g>
+</svg>

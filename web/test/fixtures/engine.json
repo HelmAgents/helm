@@ -1,0 +1,1634 @@
+{
+ "account": "0x2f05fec425b0723b7ba85012ef82e4654b0d1140",
+ "/api/deployment": {
+  "deployed": true,
+  "factory": "0x77782957c1544dd1e4b9ee300614bc4bcf9e5c66",
+  "registry": null,
+  "router": null,
+  "token": null,
+  "splitter": null,
+  "burnPot": null,
+  "startBlock": "142723004"
+ },
+ "/api/status": {
+  "at": 1797785007,
+  "version": "dev",
+  "head": 142723051,
+  "headAgeSeconds": 1,
+  "uptimeSeconds": 209,
+  "deployed": true,
+  "contracts": {
+   "factory": "0x77782957c1544dd1e4b9ee300614bc4bcf9e5c66",
+   "registry": null,
+   "router": null,
+   "token": null,
+   "splitter": null,
+   "burnPot": null
+  },
+  "cursor": 142723051,
+  "local": true,
+  "parts": [
+   {
+    "part": "chain",
+    "state": "ok",
+    "lastRunSeconds": 1,
+    "error": null
+   },
+   {
+    "part": "prices",
+    "state": "ok",
+    "lastRunSeconds": 7,
+    "error": null
+   },
+   {
+    "part": "keeper",
+    "state": "off",
+    "lastRunSeconds": null,
+    "error": null
+   }
+  ],
+  "counts": {
+   "accounts": 2,
+   "agents": 5,
+   "trades": 11,
+   "trades24h": 11,
+   "volume24hUsd": "1070115403",
+   "waiting": 1,
+   "approved": 1,
+   "frozen": 1,
+   "reasons": 12,
+   "pushDevices": 1
+  },
+  "prices": {
+   "count": 37,
+   "ageSeconds": 7
+  },
+  "keeper": {
+   "mode": "fork",
+   "why": "Sends to the local fork only.",
+   "address": "0xB112a2C8C5946cbE127F81151B0e113096534Ea2",
+   "balanceWei": null,
+   "recent": [
+    {
+     "at": 1797784921,
+     "job": "burn",
+     "outcome": "sent",
+     "detail": "buy back $HELM and burn it",
+     "tx": "0xda785f74b68b24210f9434ebd73cbd7928ec3ab409f9e3d4e2a4fb5f1397e352"
+    },
+    {
+     "at": 1797784913,
+     "job": "sweep",
+     "outcome": "sent",
+     "detail": "sweep the token's fees and divide them",
+     "tx": "0x4f27b8f881847c412ce7951eb0230c577adc01c57ff345e7c94fd747fc93b5c7"
+    }
+   ]
+  },
+  "token": null,
+  "alerts": [],
+  "track": [
+   {
+    "hour": 499384,
+    "part": "chain",
+    "ok": 123,
+    "slow": 0,
+    "err": 0
+   },
+   {
+    "hour": 499384,
+    "part": "prices",
+    "ok": 4,
+    "slow": 0,
+    "err": 0
+   }
+  ],
+  "listeners": 0,
+  "push": {
+   "devices": 1,
+   "sent24h": 1
+  }
+ },
+ "/api/feed": {
+  "trades": [
+   {
+    "account": "0x2f05fec425b0723b7ba85012ef82e4654b0d1140",
+    "agent": "0xfa23852ceec917da866150a5f0bc52058c6f6bac",
+    "agentLabel": "ChatGPT",
+    "tokenIn": "0x5fc5360d0400a0fd4f2af552add042d716f1d168",
+    "tokenOut": "0x0000000000000000000000000000000000000000",
+    "symbolIn": "USDG",
+    "symbolOut": "ETH",
+    "amountIn": "40000000",
+    "amountOut": "25993652301016392",
+    "decimalsIn": 6,
+    "decimalsOut": 18,
+    "usd": "40002104",
+    "venue": 1,
+    "pool": "0x52e65b17fb6e5ba00ed806f37afcd2daa50271ca",
+    "reason": "ETH held its weekly support three times. Small add back toward the target.",
+    "reasonHash": "0x05dff1281a8954477e2ea1ab99b76e7dd4d9e818cfe331b3d8e118773792f3e1",
+    "tx": "0xb45e1d5fa90264e026019076a2148c6bea91436a2e9bbc1621d4f4159d7d31b7",
+    "block": 142723049,
+    "time": 1797804666,
+    "kind": "trade"
+   },
+   {
+    "account": "0x2f05fec425b0723b7ba85012ef82e4654b0d1140",
+    "agent": "0x0a1b135f33bde0feeff16eb6dbb3816a84979555",
+    "agentLabel": "Claude",
+    "tokenIn": "0xd0601ce157db5bdc3162bbac2a2c8af5320d9eec",
+    "tokenOut": "0x5fc5360d0400a0fd4f2af552add042d716f1d168",
+    "symbolIn": "NVDA",
+    "symbolOut": "USDG",
+    "amountIn": "200000000000000000",
+    "amountOut": "27944816",
+    "decimalsIn": 18,
+    "decimalsOut": 6,
+    "usd": "28030002",
+    "venue": 1,
+    "pool": "0xd4eb21209c4d6093f80b5b84f5c45cc093ea14a3",
+    "reason": "Trimming into strength. The position was above its weight after the bounce.",
+    "reasonHash": "0xf3ae5c0e95752efcf73b7fd2c52ff276d3a87cd211b5bbb12b22398022b13d0f",
+    "tx": "0xbcc44409a95a06585280215edebed69c66d13acd564474981464ae2eec299403",
+    "block": 142723047,
+    "time": 1797801838,
+    "kind": "trade"
+   },
+   {
+    "account": "0x2f05fec425b0723b7ba85012ef82e4654b0d1140",
+    "agent": "0xfa23852ceec917da866150a5f0bc52058c6f6bac",
+    "agentLabel": "ChatGPT",
+    "tokenIn": "0x0000000000000000000000000000000000000000",
+    "tokenOut": "0x5fc5360d0400a0fd4f2af552add042d716f1d168",
+    "symbolIn": "ETH",
+    "symbolOut": "USDG",
+    "amountIn": "60000000000000000",
+    "amountOut": "92312020",
+    "decimalsIn": 18,
+    "decimalsOut": 6,
+    "usd": "92365278",
+    "venue": 1,
+    "pool": "0x52e65b17fb6e5ba00ed806f37afcd2daa50271ca",
+    "reason": "Delivery numbers beat the estimate elsewhere in the sector. Raising cash for an add after the call.",
+    "reasonHash": "0xb320668bd65bad58349944d3e262fbd014e5d18fce8fd2eccd8bde993920494b",
+    "tx": "0x08b0f04f7754c6aaffa41b2e46ab50c40e181540ba946ab571b5a05c3e0d6b2c",
+    "block": 142723045,
+    "time": 1797799010,
+    "kind": "trade"
+   },
+   {
+    "account": "0x2f05fec425b0723b7ba85012ef82e4654b0d1140",
+    "agent": "0xfa23852ceec917da866150a5f0bc52058c6f6bac",
+    "agentLabel": "ChatGPT",
+    "tokenIn": "0x5fc5360d0400a0fd4f2af552add042d716f1d168",
+    "tokenOut": "0xd0601ce157db5bdc3162bbac2a2c8af5320d9eec",
+    "symbolIn": "USDG",
+    "symbolOut": "NVDA",
+    "amountIn": "120000000",
+    "amountOut": "857998681714274170",
+    "decimalsIn": 6,
+    "decimalsOut": 18,
+    "usd": "120006312",
+    "venue": 1,
+    "pool": "0xd4eb21209c4d6093f80b5b84f5c45cc093ea14a3",
+    "reason": "NVDA is the core holding. Weekly rebalance back to its target weight.",
+    "reasonHash": "0x11d94ca7bdc4de52b2a6ca7ac87e58d122cc6cd867c0581491dfea213ce7428c",
+    "tx": "0xcd5e4e2c190894cb943f38f86e3a12a7527aa7b83160856c8c1c9b3f2a23f31a",
+    "block": 142723042,
+    "time": 1797793358,
+    "kind": "trade"
+   },
+   {
+    "account": "0x2f05fec425b0723b7ba85012ef82e4654b0d1140",
+    "agent": "0x0a1b135f33bde0feeff16eb6dbb3816a84979555",
+    "agentLabel": "Claude",
+    "tokenIn": "0x0000000000000000000000000000000000000000",
+    "tokenOut": "0x5fc5360d0400a0fd4f2af552add042d716f1d168",
+    "symbolIn": "ETH",
+    "symbolOut": "USDG",
+    "amountIn": "120000000000000000",
+    "amountOut": "184626702",
+    "decimalsIn": 18,
+    "decimalsOut": 6,
+    "usd": "184730557",
+    "venue": 1,
+    "pool": "0x52e65b17fb6e5ba00ed806f37afcd2daa50271ca",
+    "reason": "Moving part of the ETH into USDG so there is dry powder for stock entries this week.",
+    "reasonHash": "0x0b62d695de0f3239fc32ce657c4325b52c2ad8864be314d82a37cf46fdb8c78b",
+    "tx": "0xc8e0f34535a2c90e26b71fbf4be9930ff35b35ac204c99d382bca9073a01b5af",
+    "block": 142723040,
+    "time": 1797790526,
+    "kind": "trade"
+   },
+   {
+    "account": "0x4b7d3f5078a68fd54005149352cb2b385bf87d8c",
+    "agent": "0xc77e972ea5944f2103e4e8c39e7983f60f799c73",
+    "agentLabel": "Claude",
+    "tokenIn": "0x0000000000000000000000000000000000000000",
+    "tokenOut": "0x5fc5360d0400a0fd4f2af552add042d716f1d168",
+    "symbolIn": "ETH",
+    "symbolOut": "USDG",
+    "amountIn": "10000000000000000",
+    "amountOut": "15385718",
+    "decimalsIn": 18,
+    "decimalsOut": 6,
+    "usd": "15394213",
+    "venue": 1,
+    "pool": "0x52e65b17fb6e5ba00ed806f37afcd2daa50271ca",
+    "reason": "Scaling out in small steps, again.",
+    "reasonHash": "0x167fd236a10ccc1134d64faa67bd555e79300faec88458fedb6a0b64ed8a7e2e",
+    "tx": "0xb2bb4008e5d21034dbc92b8a960f93871034437f185a49464ac1c8080d714554",
+    "block": 142723025,
+    "time": 1797785667,
+    "kind": "trade"
+   },
+   {
+    "account": "0x4b7d3f5078a68fd54005149352cb2b385bf87d8c",
+    "agent": "0xc77e972ea5944f2103e4e8c39e7983f60f799c73",
+    "agentLabel": "Claude",
+    "tokenIn": "0x0000000000000000000000000000000000000000",
+    "tokenOut": "0x5fc5360d0400a0fd4f2af552add042d716f1d168",
+    "symbolIn": "ETH",
+    "symbolOut": "USDG",
+    "amountIn": "10000000000000000",
+    "amountOut": "15385743",
+    "decimalsIn": 18,
+    "decimalsOut": 6,
+    "usd": "15394213",
+    "venue": 1,
+    "pool": "0x52e65b17fb6e5ba00ed806f37afcd2daa50271ca",
+    "reason": "Scaling out in small steps.",
+    "reasonHash": "0xf988ba2cd671552d65e26896eb8a8b94b2a9d47ac408ed26bacd88215f0af9a1",
+    "tx": "0x62b13871d4f1ff2baef1c747ff89c1719c22d4f7360c35fa73951427d29d63e2",
+    "block": 142723024,
+    "time": 1797785663,
+    "kind": "trade"
+   },
+   {
+    "account": "0x4b7d3f5078a68fd54005149352cb2b385bf87d8c",
+    "agent": "0xc77e972ea5944f2103e4e8c39e7983f60f799c73",
+    "agentLabel": "Claude",
+    "tokenIn": "0x0000000000000000000000000000000000000000",
+    "tokenOut": "0x5fc5360d0400a0fd4f2af552add042d716f1d168",
+    "symbolIn": "ETH",
+    "symbolOut": "USDG",
+    "amountIn": "300000000000000000",
+    "amountOut": "461583764",
+    "decimalsIn": 18,
+    "decimalsOut": 6,
+    "usd": "461826394",
+    "venue": 1,
+    "pool": "0x52e65b17fb6e5ba00ed806f37afcd2daa50271ca",
+    "reason": "Strong conviction: cutting most of the ETH ahead of the macro print.",
+    "reasonHash": "0x4e3d325fd8484e45a638b3456792fa3473bd076cfebe03e4129680aef3214c28",
+    "tx": "0xb919951b4c2a735fd519f97da8beda6725d724b81b30d2876293888907aac6c3",
+    "block": 142723020,
+    "time": 1797785048,
+    "kind": "approved"
+   },
+   {
+    "account": "0x4b7d3f5078a68fd54005149352cb2b385bf87d8c",
+    "agent": "0xb465fadd7051a6a2191a8ee1214e2f70052985d5",
+    "agentLabel": "Own bot",
+    "tokenIn": "0x0000000000000000000000000000000000000000",
+    "tokenOut": "0x5fc5360d0400a0fd4f2af552add042d716f1d168",
+    "symbolIn": "ETH",
+    "symbolOut": "USDG",
+    "amountIn": "10000000000000000",
+    "amountOut": "15386507",
+    "decimalsIn": 18,
+    "decimalsOut": 6,
+    "usd": "15394213",
+    "venue": 1,
+    "pool": "0x52e65b17fb6e5ba00ed806f37afcd2daa50271ca",
+    "reason": "Grid step: selling a sliver into strength.",
+    "reasonHash": "0xabb5ba13504e7d4cce2e0936ee1cc672dd97ab9dc2babbc857340751b7c6ac50",
+    "tx": "0xdb0f855e78447b77dc239c2a360425eac2888bfd06cc73ad7d7c8ee0f88ec95d",
+    "block": 142723017,
+    "time": 1797784971,
+    "kind": "trade"
+   },
+   {
+    "account": "0x4b7d3f5078a68fd54005149352cb2b385bf87d8c",
+    "agent": "0xaa145709def04cb75f9152f753b0a86bec7a4ec1",
+    "agentLabel": "ChatGPT",
+    "tokenIn": "0x5fc5360d0400a0fd4f2af552add042d716f1d168",
+    "tokenOut": "0x0000000000000000000000000000000000000000",
+    "symbolIn": "USDG",
+    "symbolOut": "ETH",
+    "amountIn": "20000000",
+    "amountOut": "12995804776619957",
+    "decimalsIn": 6,
+    "decimalsOut": 18,
+    "usd": "20001052",
+    "venue": 1,
+    "pool": "0x52e65b17fb6e5ba00ed806f37afcd2daa50271ca",
+    "reason": "Rebalancing back toward the ETH target weight.",
+    "reasonHash": "0x0617bbf2f304d1acde0802b687b873e729b58886493a8aad2678c20e3454c7a3",
+    "tx": "0xd09df658a65e861967f2366660e98038155c8b55187132d4a6427b01a1aa1f94",
+    "block": 142723014,
+    "time": 1797784899,
+    "kind": "trade"
+   },
+   {
+    "account": "0x4b7d3f5078a68fd54005149352cb2b385bf87d8c",
+    "agent": "0xc77e972ea5944f2103e4e8c39e7983f60f799c73",
+    "agentLabel": "Claude",
+    "tokenIn": "0x0000000000000000000000000000000000000000",
+    "tokenOut": "0x5fc5360d0400a0fd4f2af552add042d716f1d168",
+    "symbolIn": "ETH",
+    "symbolOut": "USDG",
+    "amountIn": "50000000000000000",
+    "amountOut": "76932748",
+    "decimalsIn": 18,
+    "decimalsOut": 6,
+    "usd": "76971065",
+    "venue": 1,
+    "pool": "0x52e65b17fb6e5ba00ed806f37afcd2daa50271ca",
+    "reason": "Taking some ETH risk off the table before the weekend. Small size.",
+    "reasonHash": "0xc81667e6d8f1ab4b8862f3d32bf8a8ff451224661a8643a3fb2ccf6d26149cc1",
+    "tx": "0x31189f5aa821861cd9663f0e980c8b6e1612124ff06a17b3f2504f92081f88dd",
+    "block": 142723012,
+    "time": 1797784830,
+    "kind": "trade"
+   }
+  ]
+ },
+ "/api/prices": {
+  "at": 1797785000,
+  "prices": [
+   {
+    "token": "0xaf3d76f1834a1d425780943c99ea8a608f8a93f9",
+    "symbol": "AAPL",
+    "price": "33846373214",
+    "decimals": 18,
+    "updatedAt": 1797630892,
+    "source": "chainlink"
+   },
+   {
+    "token": "0x86923f96303d656e4aa86d9d42d1e57ad2023fdc",
+    "symbol": "AMD",
+    "price": "51245000000",
+    "decimals": 18,
+    "updatedAt": 1797622600,
+    "source": "chainlink"
+   },
+   {
+    "token": "0x12f190a9f9d7d37a250758b26824b97ce941bf54",
+    "symbol": "AMZN",
+    "price": "26611000000",
+    "decimals": 18,
+    "updatedAt": 1797636974,
+    "source": "chainlink"
+   },
+   {
+    "token": "0x47f93d52cbec7c6d2cfc080e154002370a60daea",
+    "symbol": "ASML",
+    "price": "143716826486",
+    "decimals": 18,
+    "updatedAt": 1797622873,
+    "source": "chainlink"
+   },
+   {
+    "token": "0xad25ac6c84d497db898fa1e8387bf6af3532a1c4",
+    "symbol": "BABA",
+    "price": "8409000000",
+    "decimals": 18,
+    "updatedAt": 1797634875,
+    "source": "chainlink"
+   },
+   {
+    "token": "0xcbb95bbf36099d34da091dc6fa6f49efa257cee3",
+    "symbol": "CLSK",
+    "price": "551752500",
+    "decimals": 18,
+    "updatedAt": 1797636929,
+    "source": "chainlink"
+   },
+   {
+    "token": "0x6330d8c3178a418788df01a47479c0ce7ccf450b",
+    "symbol": "COIN",
+    "price": "9497500000",
+    "decimals": 18,
+    "updatedAt": 1797640507,
+    "source": "chainlink"
+   },
+   {
+    "token": "0xdf0992e440dd0be65bd8439b609d6d4366bf1cb5",
+    "symbol": "CRCL",
+    "price": "4649500000",
+    "decimals": 18,
+    "updatedAt": 1797640496,
+    "source": "chainlink"
+   },
+   {
+    "token": "0x5f10a1c971b69e47e059e1dc91901b59b3fb49c3",
+    "symbol": "CRWV",
+    "price": "5636499999",
+    "decimals": 18,
+    "updatedAt": 1797641551,
+    "source": "chainlink"
+   },
+   {
+    "token": "0x941ae714ec6d8130c7b75d67160ca08f1e7d11dd",
+    "symbol": "DELL",
+    "price": "35544716694",
+    "decimals": 18,
+    "updatedAt": 1797634724,
+    "source": "chainlink"
+   },
+   {
+    "token": "0x7f0abef0c07280f82c6a08ead09ded6bae2c13fc",
+    "symbol": "EWY",
+    "price": "13590714439",
+    "decimals": 18,
+    "updatedAt": 1797640529,
+    "source": "chainlink"
+   },
+   {
+    "token": "0x1b0e319c6a659f002271b69db8a7df2f911c153e",
+    "symbol": "GME",
+    "price": "2151400000",
+    "decimals": 18,
+    "updatedAt": 1797625904,
+    "source": "chainlink"
+   },
+   {
+    "token": "0x2e0847e8910a9732eb3fb1bb4b70a580adad4fe3",
+    "symbol": "GOOGL",
+    "price": "28598417508",
+    "decimals": 18,
+    "updatedAt": 1797755598,
+    "source": "chainlink"
+   },
+   {
+    "token": "0xc72b96e0e48ecd4dc75e1e45396e26300bc39681",
+    "symbol": "INTC",
+    "price": "5872499999",
+    "decimals": 18,
+    "updatedAt": 1797627400,
+    "source": "chainlink"
+   },
+   {
+    "token": "0x558378e000d634a36593e338ebacdd6207640efe",
+    "symbol": "IONQ",
+    "price": "3668150000",
+    "decimals": 18,
+    "updatedAt": 1797635666,
+    "source": "chainlink"
+   },
+   {
+    "token": "0xc0d6457c16cc70d6790dd43521c899c87ce02f35",
+    "symbol": "META",
+    "price": "71441799755",
+    "decimals": 18,
+    "updatedAt": 1797605326,
+    "source": "chainlink"
+   },
+   {
+    "token": "0xe93237c50d904957cf27e7b1133b510c669c2e74",
+    "symbol": "MSFT",
+    "price": "45405239127",
+    "decimals": 18,
+    "updatedAt": 1797636825,
+    "source": "chainlink"
+   },
+   {
+    "token": "0xec262a75e413fafd0df80480274532c79d42da09",
+    "symbol": "MSTR",
+    "price": "6068995000",
+    "decimals": 18,
+    "updatedAt": 1797640504,
+    "source": "chainlink"
+   },
+   {
+    "token": "0xff080c8ce2e5feadaca0da81314ae59d232d4afd",
+    "symbol": "MU",
+    "price": "80515468391",
+    "decimals": 18,
+    "updatedAt": 1797627509,
+    "source": "chainlink"
+   },
+   {
+    "token": "0x9d9c6684f596f66a64c030b93a886d51fd4d7931",
+    "symbol": "NBIS",
+    "price": "10691000000",
+    "decimals": 18,
+    "updatedAt": 1797640532,
+    "source": "chainlink"
+   },
+   {
+    "token": "0xd0601ce157db5bdc3162bbac2a2c8af5320d9eec",
+    "symbol": "NVDA",
+    "price": "14015001499",
+    "decimals": 18,
+    "updatedAt": 1797768233,
+    "source": "chainlink"
+   },
+   {
+    "token": "0xb0992820e760d836549ba69bc7598b4af75dee03",
+    "symbol": "ORCL",
+    "price": "12153109861",
+    "decimals": 18,
+    "updatedAt": 1797641413,
+    "source": "chainlink"
+   },
+   {
+    "token": "0x894e1ec2d74ffe5aef8dc8a9e84686accb964f2a",
+    "symbol": "PLTR",
+    "price": "20519000000",
+    "decimals": 18,
+    "updatedAt": 1797631303,
+    "source": "chainlink"
+   },
+   {
+    "token": "0xd5f3879160bc7c32ebb4dc785f8a4f505888de68",
+    "symbol": "QQQ",
+    "price": "67789773210",
+    "decimals": 18,
+    "updatedAt": 1797627554,
+    "source": "chainlink"
+   },
+   {
+    "token": "0x284358abc07f9359f19f4b5b4ac91901be2597ba",
+    "symbol": "RGTI",
+    "price": "1350500000",
+    "decimals": 18,
+    "updatedAt": 1797639297,
+    "source": "chainlink"
+   },
+   {
+    "token": "0x3b14c39e89d60d627b42a1a4ca45b5bb45fc12e2",
+    "symbol": "RKLB",
+    "price": "6006999999",
+    "decimals": 18,
+    "updatedAt": 1797640472,
+    "source": "chainlink"
+   },
+   {
+    "token": "0x92fd66527192e3e61d4ddd13322aa222de86f9b5",
+    "symbol": "SGOV",
+    "price": "10167427980",
+    "decimals": 18,
+    "updatedAt": 1797555714,
+    "source": "chainlink"
+   },
+   {
+    "token": "0x411efb0e7f985935daec3d4c3ebaea0d0ad7d89f",
+    "symbol": "SLV",
+    "price": "3860500000",
+    "decimals": 18,
+    "updatedAt": 1797621652,
+    "source": "chainlink"
+   },
+   {
+    "token": "0xb90a19ff0af67f7779aff50a882a9cff42446400",
+    "symbol": "SNDK",
+    "price": "73068325124",
+    "decimals": 18,
+    "updatedAt": 1797764301,
+    "source": "chainlink"
+   },
+   {
+    "token": "0x4a0e65a3eccec6dbe60ae065f2e7bb85fae35eea",
+    "symbol": "SPCX",
+    "price": "15453000000",
+    "decimals": 18,
+    "updatedAt": 1797627090,
+    "source": "chainlink"
+   },
+   {
+    "token": "0x117cc2133c37b721f49de2a7a74833232b3b4c0c",
+    "symbol": "SPY",
+    "price": "72885887038",
+    "decimals": 18,
+    "updatedAt": 1797610417,
+    "source": "chainlink"
+   },
+   {
+    "token": "0x322f0929c4625ed5bad873c95208d54e1c003b2d",
+    "symbol": "TSLA",
+    "price": "39173587292",
+    "decimals": 18,
+    "updatedAt": 1797763738,
+    "source": "chainlink"
+   },
+   {
+    "token": "0x58ffe4a942d3885baa22d7520691f611ef09e7aa",
+    "symbol": "TSM",
+    "price": "35896441275",
+    "decimals": 18,
+    "updatedAt": 1797641137,
+    "source": "chainlink"
+   },
+   {
+    "token": "0xd917b029c761d264c6a312bbbcda868658ef86a6",
+    "symbol": "USAR",
+    "price": "512000000",
+    "decimals": 18,
+    "updatedAt": 1797641557,
+    "source": "chainlink"
+   },
+   {
+    "token": "0x5fc5360d0400a0fd4f2af552add042d716f1d168",
+    "symbol": "USDG",
+    "price": "100005260",
+    "decimals": 6,
+    "updatedAt": 1797782672,
+    "source": "chainlink"
+   },
+   {
+    "token": "0xa30fa36db767ad9ed3f7a60fc79526fb4d56d344",
+    "symbol": "USO",
+    "price": "13664124999",
+    "decimals": 18,
+    "updatedAt": 1797610991,
+    "source": "chainlink"
+   },
+   {
+    "token": "0x0bd7d308f8e1639fab988df18a8011f41eacad73",
+    "symbol": "WETH",
+    "price": "153942131545",
+    "decimals": 18,
+    "updatedAt": 1797784119,
+    "source": "chainlink"
+   }
+  ]
+ },
+ "/api/holds": {
+  "holds": [
+   {
+    "symbol": "ETH",
+    "points": [
+     {
+      "t": 1795193007,
+      "price": "164625000000"
+     },
+     {
+      "t": 1795279407,
+      "price": "168422500000"
+     },
+     {
+      "t": 1795365807,
+      "price": "171739977421"
+     },
+     {
+      "t": 1795452207,
+      "price": "176026764758"
+     },
+     {
+      "t": 1795538607,
+      "price": "166986000000"
+     },
+     {
+      "t": 1795625007,
+      "price": "164135984816"
+     },
+     {
+      "t": 1795711407,
+      "price": "168759000000"
+     },
+     {
+      "t": 1795797807,
+      "price": "167248516965"
+     },
+     {
+      "t": 1795884207,
+      "price": "165321158472"
+     },
+     {
+      "t": 1795970607,
+      "price": "166267289130"
+     },
+     {
+      "t": 1796057007,
+      "price": "163032429482"
+     },
+     {
+      "t": 1796143407,
+      "price": "168992000000"
+     },
+     {
+      "t": 1796229807,
+      "price": "167097101480"
+     },
+     {
+      "t": 1796316207,
+      "price": "161490870000"
+     },
+     {
+      "t": 1796402607,
+      "price": "155861269548"
+     },
+     {
+      "t": 1796489007,
+      "price": "130746570000"
+     },
+     {
+      "t": 1796575407,
+      "price": "145123715473"
+     },
+     {
+      "t": 1796661807,
+      "price": "145239350000"
+     },
+     {
+      "t": 1796748207,
+      "price": "141208447805"
+     },
+     {
+      "t": 1796834607,
+      "price": "150976000000"
+     },
+     {
+      "t": 1796921007,
+      "price": "147236935867"
+     },
+     {
+      "t": 1797007407,
+      "price": "143608594742"
+     },
+     {
+      "t": 1797093807,
+      "price": "147159496962"
+     },
+     {
+      "t": 1797180207,
+      "price": "146975000000"
+     },
+     {
+      "t": 1797266607,
+      "price": "144228950000"
+     },
+     {
+      "t": 1797353007,
+      "price": "138514925381"
+     },
+     {
+      "t": 1797439407,
+      "price": "130777760038"
+     },
+     {
+      "t": 1797525807,
+      "price": "147706000000"
+     },
+     {
+      "t": 1797612207,
+      "price": "149971000000"
+     },
+     {
+      "t": 1797698607,
+      "price": "155925000000"
+     },
+     {
+      "t": 1797785007,
+      "price": "153942131545"
+     }
+    ]
+   },
+   {
+    "symbol": "NVDA",
+    "points": [
+     {
+      "t": 1795193007,
+      "price": "13626854799"
+     },
+     {
+      "t": 1795279407,
+      "price": "12999568929"
+     },
+     {
+      "t": 1795365807,
+      "price": "12999568929"
+     },
+     {
+      "t": 1795452207,
+      "price": "16599357177"
+     },
+     {
+      "t": 1795538607,
+      "price": "15122213042"
+     },
+     {
+      "t": 1795625007,
+      "price": "14190241175"
+     },
+     {
+      "t": 1795711407,
+      "price": "15164270618"
+     },
+     {
+      "t": 1795797807,
+      "price": "14934867932"
+     },
+     {
+      "t": 1795884207,
+      "price": "15013879130"
+     },
+     {
+      "t": 1795970607,
+      "price": "15013879130"
+     },
+     {
+      "t": 1796057007,
+      "price": "15117034031"
+     },
+     {
+      "t": 1796143407,
+      "price": "15749841677"
+     },
+     {
+      "t": 1796229807,
+      "price": "15155748498"
+     },
+     {
+      "t": 1796316207,
+      "price": "15141441625"
+     },
+     {
+      "t": 1796402607,
+      "price": "13998619953"
+     },
+     {
+      "t": 1796489007,
+      "price": "13436238578"
+     },
+     {
+      "t": 1796575407,
+      "price": "13436238578"
+     },
+     {
+      "t": 1796661807,
+      "price": "13097101544"
+     },
+     {
+      "t": 1796748207,
+      "price": "12992490042"
+     },
+     {
+      "t": 1796834607,
+      "price": "13231103252"
+     },
+     {
+      "t": 1796921007,
+      "price": "12769536247"
+     },
+     {
+      "t": 1797007407,
+      "price": "12613029766"
+     },
+     {
+      "t": 1797093807,
+      "price": "12814570839"
+     },
+     {
+      "t": 1797180207,
+      "price": "12814570839"
+     },
+     {
+      "t": 1797266607,
+      "price": "12644175770"
+     },
+     {
+      "t": 1797353007,
+      "price": "12209136093"
+     },
+     {
+      "t": 1797439407,
+      "price": "11942933559"
+     },
+     {
+      "t": 1797525807,
+      "price": "13686208120"
+     },
+     {
+      "t": 1797612207,
+      "price": "13821161616"
+     },
+     {
+      "t": 1797698607,
+      "price": "14175877913"
+     },
+     {
+      "t": 1797785007,
+      "price": "14015001499"
+     }
+    ]
+   },
+   {
+    "symbol": "SPY",
+    "points": [
+     {
+      "t": 1797785007,
+      "price": "72885887038"
+     }
+    ]
+   },
+   {
+    "symbol": "TSLA",
+    "points": [
+     {
+      "t": 1797785007,
+      "price": "39173587292"
+     }
+    ]
+   }
+  ]
+ },
+ "/api/compare": {
+  "makers": [
+   {
+    "maker": "ChatGPT",
+    "agents": 2,
+    "trades": 4,
+    "volumeUsd": "272374746",
+    "resultUsd": "211857",
+    "vsEthUsd": "211857",
+    "resultBps": 7,
+    "vsEthBps": 7
+   },
+   {
+    "maker": "Own bot",
+    "agents": 1,
+    "trades": 1,
+    "volumeUsd": "15394213",
+    "resultUsd": "-6897",
+    "vsEthUsd": "-6897",
+    "resultBps": -4,
+    "vsEthBps": -4
+   },
+   {
+    "maker": "Claude",
+    "agents": 2,
+    "trades": 6,
+    "volumeUsd": "782346444",
+    "resultUsd": "-445830",
+    "vsEthUsd": "-445830",
+    "resultBps": -5,
+    "vsEthBps": -5
+   }
+  ],
+  "agents": [
+   {
+    "account": "0x2f05fec425b0723b7ba85012ef82e4654b0d1140",
+    "agent": "0xfa23852ceec917da866150a5f0bc52058c6f6bac",
+    "label": "ChatGPT",
+    "maker": "ChatGPT",
+    "trades": 3,
+    "volumeUsd": "252373694",
+    "resultUsd": "206891",
+    "vsEthUsd": "206891",
+    "resultBps": 8,
+    "vsEthBps": 8,
+    "lastTradeAt": 1797804666
+   },
+   {
+    "account": "0x4b7d3f5078a68fd54005149352cb2b385bf87d8c",
+    "agent": "0xaa145709def04cb75f9152f753b0a86bec7a4ec1",
+    "label": "ChatGPT",
+    "maker": "ChatGPT",
+    "trades": 1,
+    "volumeUsd": "20001052",
+    "resultUsd": "4966",
+    "vsEthUsd": "4966",
+    "resultBps": 2,
+    "vsEthBps": 2,
+    "lastTradeAt": 1797784899
+   },
+   {
+    "account": "0x4b7d3f5078a68fd54005149352cb2b385bf87d8c",
+    "agent": "0xc77e972ea5944f2103e4e8c39e7983f60f799c73",
+    "label": "Claude",
+    "maker": "Claude",
+    "trades": 4,
+    "volumeUsd": "569585885",
+    "resultUsd": "-267969",
+    "vsEthUsd": "-267969",
+    "resultBps": -4,
+    "vsEthBps": -4,
+    "lastTradeAt": 1797785667
+   },
+   {
+    "account": "0x4b7d3f5078a68fd54005149352cb2b385bf87d8c",
+    "agent": "0xb465fadd7051a6a2191a8ee1214e2f70052985d5",
+    "label": "Own bot",
+    "maker": "Own bot",
+    "trades": 1,
+    "volumeUsd": "15394213",
+    "resultUsd": "-6897",
+    "vsEthUsd": "-6897",
+    "resultBps": -4,
+    "vsEthBps": -4,
+    "lastTradeAt": 1797784971
+   },
+   {
+    "account": "0x2f05fec425b0723b7ba85012ef82e4654b0d1140",
+    "agent": "0x0a1b135f33bde0feeff16eb6dbb3816a84979555",
+    "label": "Claude",
+    "maker": "Claude",
+    "trades": 2,
+    "volumeUsd": "212760559",
+    "resultUsd": "-177861",
+    "vsEthUsd": "-177861",
+    "resultBps": -8,
+    "vsEthBps": -8,
+    "lastTradeAt": 1797801838
+   }
+  ]
+ },
+ "/api/token": {
+  "deployed": false,
+  "splitter": null,
+  "burnPot": null,
+  "token": null,
+  "keeper": [
+   {
+    "at": 1797784921,
+    "job": "burn",
+    "outcome": "sent",
+    "detail": "buy back $HELM and burn it",
+    "tx": "0xda785f74b68b24210f9434ebd73cbd7928ec3ab409f9e3d4e2a4fb5f1397e352"
+   },
+   {
+    "at": 1797784913,
+    "job": "sweep",
+    "outcome": "sent",
+    "detail": "sweep the token's fees and divide them",
+    "tx": "0x4f27b8f881847c412ce7951eb0230c577adc01c57ff345e7c94fd747fc93b5c7"
+   }
+  ]
+ },
+ "/api/accounts": {
+  "accounts": [
+   {
+    "address": "0x2f05fec425b0723b7ba85012ef82e4654b0d1140",
+    "owner": "0x36b42b842b7832d115e14dfa8ac3286200516e04",
+    "preset": 255,
+    "createdAt": 1797787690,
+    "frozen": 0
+   }
+  ]
+ },
+ "/api/accounts/0x2f05fec425b0723b7ba85012ef82e4654b0d1140": {
+  "account": "0x2f05fec425b0723b7ba85012ef82e4654b0d1140",
+  "owner": "0x36b42b842b7832d115e14dfa8ac3286200516e04",
+  "guardian": "0x1a6af42899ea0017b89f707ce486c053d6aa6dea",
+  "frozen": false,
+  "frozenReason": 0,
+  "rules": {
+   "perTradeUsd": "250000000",
+   "perDayUsd": "1000000000",
+   "perWeekUsd": "4000000000",
+   "maxSlippageBps": 250,
+   "startMinute": 0,
+   "endMinute": 0,
+   "weekdays": 127,
+   "minGapSeconds": 30,
+   "lossFreezeBps": 800,
+   "lossWindowSeconds": 86400,
+   "fastTrades": 6,
+   "fastWindowSeconds": 600,
+   "approvalTtlSeconds": 3600,
+   "maxSellLossBps": 1500,
+   "allowStocks": true,
+   "allowPons": false
+  },
+  "valueUsd": "3694640185",
+  "balances": [
+   {
+    "token": "0x0000000000000000000000000000000000000000",
+    "symbol": "ETH",
+    "decimals": 18,
+    "balance": "2245993652301016392",
+    "usd": "3457530502"
+   },
+   {
+    "token": "0x5fc5360d0400a0fd4f2af552add042d716f1d168",
+    "symbol": "USDG",
+    "decimals": 6,
+    "balance": "144883538",
+    "usd": "144891158"
+   },
+   {
+    "token": "0xd0601ce157db5bdc3162bbac2a2c8af5320d9eec",
+    "symbol": "NVDA",
+    "decimals": 18,
+    "balance": "657998681714274170",
+    "usd": "92218525"
+   }
+  ],
+  "spent": {
+   "day": "465134253",
+   "dayIndex": "20807",
+   "week": "465134253",
+   "weekIndex": "2972"
+  },
+  "queueCount": 1,
+  "agents": [
+   {
+    "key": "0x0a1b135f33bde0feeff16eb6dbb3816a84979555",
+    "label": "Claude",
+    "active": true,
+    "config": {
+     "perTradeUsd": "250000000",
+     "perDayUsd": "1000000000",
+     "perWeekUsd": "4000000000",
+     "expiresAt": "1800376929",
+     "allTokens": true,
+     "label": "0x436c617564650000000000000000000000000000000000000000000000000000"
+    },
+    "lastTradeAt": 1797801838,
+    "daySpent": "212760559",
+    "dayIndex": "20807",
+    "weekSpent": "212760559",
+    "weekIndex": "2972",
+    "performance": {
+     "account": "0x2f05fec425b0723b7ba85012ef82e4654b0d1140",
+     "agent": "0x0a1b135f33bde0feeff16eb6dbb3816a84979555",
+     "label": "Claude",
+     "maker": "Claude",
+     "trades": 2,
+     "volumeUsd": "212760559",
+     "resultUsd": "-177861",
+     "vsEthUsd": "-177861",
+     "resultBps": -8,
+     "vsEthBps": -8,
+     "lastTradeAt": 1797801838
+    }
+   },
+   {
+    "key": "0xfa23852ceec917da866150a5f0bc52058c6f6bac",
+    "label": "ChatGPT",
+    "active": true,
+    "config": {
+     "perTradeUsd": "200000000",
+     "perDayUsd": "800000000",
+     "perWeekUsd": "3200000000",
+     "expiresAt": "1798994533",
+     "allTokens": true,
+     "label": "0x4368617447505400000000000000000000000000000000000000000000000000"
+    },
+    "lastTradeAt": 1797804666,
+    "daySpent": "252373694",
+    "dayIndex": "20807",
+    "weekSpent": "252373694",
+    "weekIndex": "2972",
+    "performance": {
+     "account": "0x2f05fec425b0723b7ba85012ef82e4654b0d1140",
+     "agent": "0xfa23852ceec917da866150a5f0bc52058c6f6bac",
+     "label": "ChatGPT",
+     "maker": "ChatGPT",
+     "trades": 3,
+     "volumeUsd": "252373694",
+     "resultUsd": "206891",
+     "vsEthUsd": "206891",
+     "resultBps": 8,
+     "vsEthBps": 8,
+     "lastTradeAt": 1797804666
+    }
+   }
+  ],
+  "indexed": true,
+  "readAt": 1797785003
+ },
+ "/api/accounts/0x2f05fec425b0723b7ba85012ef82e4654b0d1140/trades": {
+  "trades": [
+   {
+    "account": "0x2f05fec425b0723b7ba85012ef82e4654b0d1140",
+    "agent": "0xfa23852ceec917da866150a5f0bc52058c6f6bac",
+    "agentLabel": "ChatGPT",
+    "tokenIn": "0x5fc5360d0400a0fd4f2af552add042d716f1d168",
+    "tokenOut": "0x0000000000000000000000000000000000000000",
+    "symbolIn": "USDG",
+    "symbolOut": "ETH",
+    "amountIn": "40000000",
+    "amountOut": "25993652301016392",
+    "decimalsIn": 6,
+    "decimalsOut": 18,
+    "usd": "40002104",
+    "venue": 1,
+    "pool": "0x52e65b17fb6e5ba00ed806f37afcd2daa50271ca",
+    "reason": "ETH held its weekly support three times. Small add back toward the target.",
+    "reasonHash": "0x05dff1281a8954477e2ea1ab99b76e7dd4d9e818cfe331b3d8e118773792f3e1",
+    "tx": "0xb45e1d5fa90264e026019076a2148c6bea91436a2e9bbc1621d4f4159d7d31b7",
+    "block": 142723049,
+    "time": 1797804666,
+    "kind": "trade"
+   },
+   {
+    "account": "0x2f05fec425b0723b7ba85012ef82e4654b0d1140",
+    "agent": "0x0a1b135f33bde0feeff16eb6dbb3816a84979555",
+    "agentLabel": "Claude",
+    "tokenIn": "0xd0601ce157db5bdc3162bbac2a2c8af5320d9eec",
+    "tokenOut": "0x5fc5360d0400a0fd4f2af552add042d716f1d168",
+    "symbolIn": "NVDA",
+    "symbolOut": "USDG",
+    "amountIn": "200000000000000000",
+    "amountOut": "27944816",
+    "decimalsIn": 18,
+    "decimalsOut": 6,
+    "usd": "28030002",
+    "venue": 1,
+    "pool": "0xd4eb21209c4d6093f80b5b84f5c45cc093ea14a3",
+    "reason": "Trimming into strength. The position was above its weight after the bounce.",
+    "reasonHash": "0xf3ae5c0e95752efcf73b7fd2c52ff276d3a87cd211b5bbb12b22398022b13d0f",
+    "tx": "0xbcc44409a95a06585280215edebed69c66d13acd564474981464ae2eec299403",
+    "block": 142723047,
+    "time": 1797801838,
+    "kind": "trade"
+   },
+   {
+    "account": "0x2f05fec425b0723b7ba85012ef82e4654b0d1140",
+    "agent": "0xfa23852ceec917da866150a5f0bc52058c6f6bac",
+    "agentLabel": "ChatGPT",
+    "tokenIn": "0x0000000000000000000000000000000000000000",
+    "tokenOut": "0x5fc5360d0400a0fd4f2af552add042d716f1d168",
+    "symbolIn": "ETH",
+    "symbolOut": "USDG",
+    "amountIn": "60000000000000000",
+    "amountOut": "92312020",
+    "decimalsIn": 18,
+    "decimalsOut": 6,
+    "usd": "92365278",
+    "venue": 1,
+    "pool": "0x52e65b17fb6e5ba00ed806f37afcd2daa50271ca",
+    "reason": "Delivery numbers beat the estimate elsewhere in the sector. Raising cash for an add after the call.",
+    "reasonHash": "0xb320668bd65bad58349944d3e262fbd014e5d18fce8fd2eccd8bde993920494b",
+    "tx": "0x08b0f04f7754c6aaffa41b2e46ab50c40e181540ba946ab571b5a05c3e0d6b2c",
+    "block": 142723045,
+    "time": 1797799010,
+    "kind": "trade"
+   },
+   {
+    "account": "0x2f05fec425b0723b7ba85012ef82e4654b0d1140",
+    "agent": "0xfa23852ceec917da866150a5f0bc52058c6f6bac",
+    "agentLabel": "ChatGPT",
+    "tokenIn": "0x5fc5360d0400a0fd4f2af552add042d716f1d168",
+    "tokenOut": "0xd0601ce157db5bdc3162bbac2a2c8af5320d9eec",
+    "symbolIn": "USDG",
+    "symbolOut": "NVDA",
+    "amountIn": "120000000",
+    "amountOut": "857998681714274170",
+    "decimalsIn": 6,
+    "decimalsOut": 18,
+    "usd": "120006312",
+    "venue": 1,
+    "pool": "0xd4eb21209c4d6093f80b5b84f5c45cc093ea14a3",
+    "reason": "NVDA is the core holding. Weekly rebalance back to its target weight.",
+    "reasonHash": "0x11d94ca7bdc4de52b2a6ca7ac87e58d122cc6cd867c0581491dfea213ce7428c",
+    "tx": "0xcd5e4e2c190894cb943f38f86e3a12a7527aa7b83160856c8c1c9b3f2a23f31a",
+    "block": 142723042,
+    "time": 1797793358,
+    "kind": "trade"
+   },
+   {
+    "account": "0x2f05fec425b0723b7ba85012ef82e4654b0d1140",
+    "agent": "0x0a1b135f33bde0feeff16eb6dbb3816a84979555",
+    "agentLabel": "Claude",
+    "tokenIn": "0x0000000000000000000000000000000000000000",
+    "tokenOut": "0x5fc5360d0400a0fd4f2af552add042d716f1d168",
+    "symbolIn": "ETH",
+    "symbolOut": "USDG",
+    "amountIn": "120000000000000000",
+    "amountOut": "184626702",
+    "decimalsIn": 18,
+    "decimalsOut": 6,
+    "usd": "184730557",
+    "venue": 1,
+    "pool": "0x52e65b17fb6e5ba00ed806f37afcd2daa50271ca",
+    "reason": "Moving part of the ETH into USDG so there is dry powder for stock entries this week.",
+    "reasonHash": "0x0b62d695de0f3239fc32ce657c4325b52c2ad8864be314d82a37cf46fdb8c78b",
+    "tx": "0xc8e0f34535a2c90e26b71fbf4be9930ff35b35ac204c99d382bca9073a01b5af",
+    "block": 142723040,
+    "time": 1797790526,
+    "kind": "trade"
+   }
+  ]
+ },
+ "/api/accounts/0x2f05fec425b0723b7ba85012ef82e4654b0d1140/queue": {
+  "queue": [
+   {
+    "id": 1,
+    "agent": "0xfa23852ceec917da866150a5f0bc52058c6f6bac",
+    "agentLabel": "ChatGPT",
+    "tokenIn": "0x5fc5360d0400a0fd4f2af552add042d716f1d168",
+    "tokenOut": "0xd0601ce157db5bdc3162bbac2a2c8af5320d9eec",
+    "symbolIn": "USDG",
+    "symbolOut": "NVDA",
+    "decimalsIn": 6,
+    "decimalsOut": 18,
+    "amountIn": "260000000",
+    "minOut": "1849536443495184884",
+    "usd": "260013676",
+    "reason": "Earnings in two days and the setup is clean. Asking for a bigger size than my limit.",
+    "createdAt": 1797807494,
+    "expiresAt": 1797811094,
+    "status": "waiting",
+    "tx": "0x05ff91dcf4c48c6be0aec853e8561b0b06f915157fc6e666b78bffcf13901229",
+    "doneTx": null
+   }
+  ]
+ },
+ "/api/accounts/0x2f05fec425b0723b7ba85012ef82e4654b0d1140/alerts": {
+  "alerts": [
+   {
+    "key": "queue:1",
+    "level": "info",
+    "message": "Trade 1 is waiting for your approval and expires in 435 minutes.",
+    "since": 1797785007
+   }
+  ]
+ },
+ "/api/accounts/0x2f05fec425b0723b7ba85012ef82e4654b0d1140/series": {
+  "account": "0x2f05fec425b0723b7ba85012ef82e4654b0d1140",
+  "agents": [
+   {
+    "agent": "0x0a1b135f33bde0feeff16eb6dbb3816a84979555",
+    "label": "Claude"
+   },
+   {
+    "agent": "0xfa23852ceec917da866150a5f0bc52058c6f6bac",
+    "label": "ChatGPT"
+   }
+  ],
+  "points": [
+   {
+    "day": 1795193007,
+    "values": {
+     "eth": 0
+    }
+   },
+   {
+    "day": 1795279407,
+    "values": {
+     "eth": 230
+    }
+   },
+   {
+    "day": 1795365807,
+    "values": {
+     "eth": 432
+    }
+   },
+   {
+    "day": 1795452207,
+    "values": {
+     "eth": 692
+    }
+   },
+   {
+    "day": 1795538607,
+    "values": {
+     "eth": 143
+    }
+   },
+   {
+    "day": 1795625007,
+    "values": {
+     "eth": -29
+    }
+   },
+   {
+    "day": 1795711407,
+    "values": {
+     "eth": 251
+    }
+   },
+   {
+    "day": 1795797807,
+    "values": {
+     "eth": 159
+    }
+   },
+   {
+    "day": 1795884207,
+    "values": {
+     "eth": 42
+    }
+   },
+   {
+    "day": 1795970607,
+    "values": {
+     "eth": 99
+    }
+   },
+   {
+    "day": 1796057007,
+    "values": {
+     "eth": -96
+    }
+   },
+   {
+    "day": 1796143407,
+    "values": {
+     "eth": 265
+    }
+   },
+   {
+    "day": 1796229807,
+    "values": {
+     "eth": 150
+    }
+   },
+   {
+    "day": 1796316207,
+    "values": {
+     "eth": -190
+    }
+   },
+   {
+    "day": 1796402607,
+    "values": {
+     "eth": -532
+    }
+   },
+   {
+    "day": 1796489007,
+    "values": {
+     "eth": -2057
+    }
+   },
+   {
+    "day": 1796575407,
+    "values": {
+     "eth": -1184
+    }
+   },
+   {
+    "day": 1796661807,
+    "values": {
+     "eth": -1177
+    }
+   },
+   {
+    "day": 1796748207,
+    "values": {
+     "eth": -1422
+    }
+   },
+   {
+    "day": 1796834607,
+    "values": {
+     "eth": -829
+    }
+   },
+   {
+    "day": 1796921007,
+    "values": {
+     "eth": -1056
+    }
+   },
+   {
+    "day": 1797007407,
+    "values": {
+     "eth": -1276
+    }
+   },
+   {
+    "day": 1797093807,
+    "values": {
+     "eth": -1060
+    }
+   },
+   {
+    "day": 1797180207,
+    "values": {
+     "eth": -1072
+    }
+   },
+   {
+    "day": 1797266607,
+    "values": {
+     "eth": -1238
+    }
+   },
+   {
+    "day": 1797353007,
+    "values": {
+     "eth": -1586
+    }
+   },
+   {
+    "day": 1797439407,
+    "values": {
+     "eth": -2056
+    }
+   },
+   {
+    "day": 1797525807,
+    "values": {
+     "eth": -1027
+    }
+   },
+   {
+    "day": 1797612207,
+    "values": {
+     "eth": -890
+    }
+   },
+   {
+    "day": 1797698607,
+    "values": {
+     "eth": -528
+    }
+   },
+   {
+    "day": 1797785007,
+    "values": {
+     "eth": -648
+    }
+   }
+  ]
+ },
+ "practice:normal": {
+  "tokenIn": {
+   "address": "0x5fc5360d0400a0fd4f2af552add042d716f1d168",
+   "symbol": "USDG",
+   "decimals": 6
+  },
+  "tokenOut": {
+   "address": "0xd0601ce157db5bdc3162bbac2a2c8af5320d9eec",
+   "symbol": "NVDA",
+   "decimals": 18
+  },
+  "amountIn": "200000000",
+  "out": "1429893406459406201",
+  "route": "Uniswap v3 0.05%",
+  "routes": [
+   {
+    "label": "Uniswap v3 0.05%",
+    "out": "1429893406459406201"
+   },
+   {
+    "label": "Uniswap v3 0.3%",
+    "out": "1429560824611993945"
+   },
+   {
+    "label": "Uniswap v3 1%",
+    "out": "1411564693820192799"
+   },
+   {
+    "label": "Uniswap v2",
+    "out": "1094346943969072"
+   }
+  ],
+  "priceIn": "100005260",
+  "priceOut": "14015001499",
+  "usd": "200010520",
+  "code": 0,
+  "lines": [
+   {
+    "rule": "Not frozen",
+    "pass": true,
+    "detail": "Trading is on"
+   },
+   {
+    "rule": "Agent key",
+    "pass": true,
+    "detail": "Active"
+   },
+   {
+    "rule": "Tokens on the list",
+    "pass": true,
+    "detail": "Both tokens allowed"
+   },
+   {
+    "rule": "Real tokens only",
+    "pass": true,
+    "detail": "No look-alike"
+   },
+   {
+    "rule": "Active hours",
+    "pass": true,
+    "detail": "Inside the window"
+   },
+   {
+    "rule": "Time between trades",
+    "pass": true,
+    "detail": "Enough time since the last trade"
+   },
+   {
+    "rule": "Slippage cap",
+    "pass": true,
+    "detail": "Within 1.0% of the fair price"
+   },
+   {
+    "rule": "Per trade limit",
+    "pass": true,
+    "detail": "Within the limit"
+   },
+   {
+    "rule": "Day budget",
+    "pass": true,
+    "detail": "Within today's budget"
+   },
+   {
+    "rule": "Week budget",
+    "pass": true,
+    "detail": "Within this week's budget"
+   }
+  ],
+  "at": 1797785007
+ }
+}

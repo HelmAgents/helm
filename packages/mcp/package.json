@@ -1,0 +1,20 @@
+{
+  "name": "helm-mcp",
+  "version": "0.1.0",
+  "description": "MCP server for Helm on Robinhood Chain: an AI agent quotes and trades through a Helm account, inside the rules the account enforces on chain.",
+  "license": "MIT",
+  "type": "module",
+  "bin": { "helm-mcp": "./dist/main.js" },
+  "files": ["dist", "README.md", "LICENSE"],
+  "scripts": {
+    "start": "node dist/main.js",
+    "build": "tsc -p tsconfig.build.json",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": { "@modelcontextprotocol/sdk": "1.32.2", "helm-sdk": "^0.1.0", "viem": "2.58.10", "zod": "4.6.7" },
+  "devDependencies": { "@types/node": "24.19.4", "typescript": "5.9.3", "vitest": "4.1.12" },
+  "keywords": ["helm", "mcp", "robinhood-chain", "ai-agents", "trading"],
+  "engines": { "node": ">=20" },
+  "homepage": "https://helmprotocol.fun"
+}
