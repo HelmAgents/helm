@@ -2,7 +2,7 @@
 // makes), and the pools for any other token an account holds or trades (a Pons token's curve or v4 pool, priced in ETH
 // and then in dollars). Latest prices go to `prices`, one row per token and hour to `price_hours`.
 import type { PublicClient } from "viem";
-import { KNOWN_TOKENS, NATIVE, WETH, readPrices, quoteAll, ERC20_ABI } from "helm-sdk";
+import { KNOWN_TOKENS, NATIVE, WETH, readPrices, quoteAll, ERC20_ABI } from "@helmprotocol/sdk";
 import type { DB } from "./db.js";
 
 export interface PriceRow {

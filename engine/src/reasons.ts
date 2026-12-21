@@ -2,7 +2,7 @@
 // The agent sends the text here, signed by its own key; it is kept only when the signer is the agent that made that
 // trade and the text hashes to the hash on chain. Rows then carry the reason next to the explorer link.
 import { decodeEventLog, recoverMessageAddress, type PublicClient } from "viem";
-import { HelmAccountAbi, MAX_REASON, cleanReason, reasonHash, reasonMessage } from "helm-sdk";
+import { HelmAccountAbi, MAX_REASON, cleanReason, reasonHash, reasonMessage } from "@helmprotocol/sdk";
 import type { DB } from "./db.js";
 import type { PriceReader } from "./prices.js";
 

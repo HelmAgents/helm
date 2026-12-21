@@ -1,4 +1,4 @@
-# The real tokens on Robinhood Chain (4663) that Helm knows, from helm-sdk (packages/sdk/src/tokens.ts).
+# The real tokens on Robinhood Chain (4663) that Helm knows, from @helmprotocol/sdk (packages/sdk/src/tokens.ts).
 # symbol: (address, decimals). Addresses are lowercase.
 TOKENS = {
     "WETH": ("0x0bd7d308f8e1639fab988df18a8011f41eacad73", 18),

@@ -1,21 +1,46 @@
 {
-  "name": "helm-sdk",
+  "name": "@helmprotocol/sdk",
   "version": "0.1.0",
   "description": "Typed client for Helm on Robinhood Chain: trade through a Helm account inside its on-chain rules, with a reason for every trade.",
   "license": "MIT",
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
-  "exports": { ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" } },
-  "files": ["dist", "README.md", "LICENSE"],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
     "test": "vitest run",
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
-  "dependencies": { "viem": "2.58.10" },
-  "devDependencies": { "typescript": "5.9.3", "vitest": "4.1.12" },
-  "keywords": ["helm", "robinhood-chain", "ai-agents", "trading", "sdk"],
-  "engines": { "node": ">=20" },
-  "homepage": "https://helmprotocol.fun"
+  "dependencies": {
+    "viem": "2.58.10"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3",
+    "vitest": "4.1.12"
+  },
+  "keywords": [
+    "helm",
+    "robinhood-chain",
+    "ai-agents",
+    "trading",
+    "sdk"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "homepage": "https://helmprotocol.fun",
+  "publishConfig": {
+    "access": "public"
+  }
 }

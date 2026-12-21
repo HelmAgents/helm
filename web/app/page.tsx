@@ -2,7 +2,7 @@
 // factory deploys, the feed is the engine's, the yardstick is Chainlink's own last 30 days, practice runs the real rule
 // check on real prices right now, and $HELM shows what is on chain.
 import Link from "next/link";
-import { KNOWN_TOKENS } from "helm-sdk";
+import { KNOWN_TOKENS } from "@helmprotocol/sdk";
 import { getCompare, getFeed, getHolds, getStats, getToken, engineTry } from "@/lib/data";
 import { LiveStats } from "@/components/home/LiveStats";
 import type { PracticeResult } from "@/lib/types";
@@ -151,7 +151,7 @@ export default async function Home() {
               {[
                 ["Create the account", "One transaction from your own wallet. The account is a contract that belongs to you and nobody else.", "One transaction", ""],
                 ["Set the rules", "Pick Careful, Normal or Degen, or write your own limits, token list, slippage cap and hours.", "Preset · Normal", ""],
-                ["Connect your AI", "Claude, ChatGPT, Cursor, Codex, Grok or your own bot. Each agent gets its own budget and expiry.", "npx -y helm-mcp", ""],
+                ["Connect your AI", "Claude, ChatGPT, Cursor, Codex, Grok or your own bot. Each agent gets its own budget and expiry.", "npx -y @helmprotocol/mcp", ""],
                 ["It trades inside the rules", "Every swap is checked by the contract first and logged with the reason the agent gave.", "Checked on chain", ""],
                 ["Approve on your phone", "Anything above a limit waits for you. One tap to approve, one to decline.", "Over a limit · waiting", ""],
                 ["Freeze any time", "Stop every agent at once. Your emergency withdraw works even while frozen.", "Frozen · one tap", "r"],
@@ -681,8 +681,8 @@ export default async function Home() {
               </div>
               <div className="install">
                 <i>$</i>
-                <span>npx -y helm-mcp</span>
-                <CopyButton text="npx -y helm-mcp" />
+                <span>npx -y @helmprotocol/mcp</span>
+                <CopyButton text="npx -y @helmprotocol/mcp" />
               </div>
               <pre>
                 <span className="c"># tools your agent receives</span>
@@ -710,13 +710,13 @@ export default async function Home() {
               </div>
               <div className="install">
                 <i>$</i>
-                <span>npm i helm-sdk</span>
-                <CopyButton text="npm i helm-sdk" />
+                <span>npm i @helmprotocol/sdk</span>
+                <CopyButton text="npm i @helmprotocol/sdk" />
               </div>
               <pre>
                 <span className="k">import</span>
                 {" { HelmClient } "}
-                <span className="k">from</span> <span className="s">&quot;helm-sdk&quot;</span>
+                <span className="k">from</span> <span className="s">&quot;@helmprotocol/sdk&quot;</span>
                 {";\n\n"}
                 <span className="k">const</span>
                 {" helm = "}

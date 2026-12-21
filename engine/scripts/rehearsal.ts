@@ -24,7 +24,7 @@ import { createPublicClient, createWalletClient, encodeFunctionData, http, parse
 import { generatePrivateKey, privateKeyToAccount } from "viem/accounts";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { InMemoryTransport } from "@modelcontextprotocol/sdk/inMemory.js";
-import { HelmAccountAbi, HelmFactoryAbi, HelmBurnPotAbi, HelmClient, ERC20_ABI, robinhoodChain, labelToBytes32, PRESETS, KNOWN_TOKENS } from "helm-sdk";
+import { HelmAccountAbi, HelmFactoryAbi, HelmBurnPotAbi, HelmClient, ERC20_ABI, robinhoodChain, labelToBytes32, PRESETS, KNOWN_TOKENS } from "@helmprotocol/sdk";
 import { createServer as createMcp } from "../../packages/mcp/src/server.js";
 import { ENGINE_DIR, loadConfig, parseEnvFile } from "../src/config.js";
 import { openDb } from "../src/db.js";

@@ -2,7 +2,7 @@
 // on 429/403 and dropped sockets, and tried against each configured node in turn: HELM_RPC_URL first, then
 // HELM_RPC_FALLBACK_URLS (comma separated), then the public node. Node URLs never reach a log line.
 import { createPublicClient, fallback, http, type Log, type PublicClient, type Transport } from "viem";
-import { PUBLIC_RPC, robinhoodChain } from "helm-sdk";
+import { PUBLIC_RPC, robinhoodChain } from "@helmprotocol/sdk";
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 

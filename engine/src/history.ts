@@ -2,7 +2,7 @@
 // per token and hour. It gives the compare page its yardstick from the first start (what simply holding ETH or a stock
 // did over the last 30 days) without waiting a month for the engine's own readings.
 import { parseAbi, type PublicClient } from "viem";
-import { KNOWN_TOKENS } from "helm-sdk";
+import { KNOWN_TOKENS } from "@helmprotocol/sdk";
 import type { DB } from "./db.js";
 
 const ROUND_ABI = parseAbi([

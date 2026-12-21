@@ -2,7 +2,7 @@ import { describe, it, expect } from "vitest";
 import { generatePrivateKey, privateKeyToAccount } from "viem/accounts";
 import { openDb } from "../src/db.js";
 import { acceptReason, ReasonError } from "../src/reasons.js";
-import { reasonHash, reasonMessage } from "helm-sdk";
+import { reasonHash, reasonMessage } from "@helmprotocol/sdk";
 import { accountLog } from "./helpers.js";
 
 const ACC = "0x1111111111111111111111111111111111111111";

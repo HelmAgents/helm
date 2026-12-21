@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { InMemoryTransport } from "@modelcontextprotocol/sdk/inMemory.js";
-import { PRESETS } from "helm-sdk";
+import { PRESETS } from "@helmprotocol/sdk";
 import { createServer } from "../src/server.js";
 
 const NVDA = { address: "0xd0601ce157db5bdc3162bbac2a2c8af5320d9eec" as const, symbol: "NVDA", decimals: 18 };

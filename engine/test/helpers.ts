@@ -1,5 +1,5 @@
 import { encodeAbiParameters, encodeEventTopics, type Abi } from "viem";
-import { HelmAccountAbi, HelmFactoryAbi } from "helm-sdk";
+import { HelmAccountAbi, HelmFactoryAbi } from "@helmprotocol/sdk";
 import type { RawLog } from "../src/chain/client.js";
 
 let li = 0;

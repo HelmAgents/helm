@@ -3,7 +3,7 @@
 // check the account contract runs, line by line, and shows what would run, what would ask the owner and what would be
 // stopped. Play balances and the history stay in this browser only.
 import { useEffect, useState } from "react";
-import { KNOWN_TOKENS, PRESETS, parseUnits, type Rules } from "helm-sdk";
+import { KNOWN_TOKENS, PRESETS, parseUnits, type Rules } from "@helmprotocol/sdk";
 import { RulesForm, type PresetKey } from "./app/RulesForm";
 import { amount, clock, usd } from "@/lib/format";
 import type { PracticeResult } from "@/lib/types";

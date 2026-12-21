@@ -3,7 +3,7 @@
 // and a browser turning approval pushes on or off; none of them moves money or signs anything.
 import { createServer, type IncomingMessage, type ServerResponse } from "node:http";
 import type { PublicClient } from "viem";
-import { HelmAccountAbi, ERC20_ABI, KNOWN_TOKENS, NATIVE, WETH, USDG, bytes32ToLabel, explain, quoteAll, readPrices, priceFor, PRESETS, type Rules, type PresetName, lookalikeOf, contractSaysFake, parseUnits } from "helm-sdk";
+import { HelmAccountAbi, ERC20_ABI, KNOWN_TOKENS, NATIVE, WETH, USDG, bytes32ToLabel, explain, quoteAll, readPrices, priceFor, PRESETS, type Rules, type PresetName, lookalikeOf, contractSaysFake, parseUnits } from "@helmprotocol/sdk";
 import { json } from "./db.js";
 import type { App } from "./app.js";
 import { acceptReason, ReasonError, queueRows, tradeRows } from "./reasons.js";

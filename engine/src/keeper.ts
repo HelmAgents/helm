@@ -4,7 +4,7 @@
 // the server with HELM_KEEPER_SEND=1, or a local fork). Otherwise it is recorded as what it would have done. The token
 // numbers the site shows are read here too.
 import { encodeFunctionData, type PublicClient } from "viem";
-import { HelmBurnPotAbi, HelmSplitterAbi, ERC20_ABI } from "helm-sdk";
+import { HelmBurnPotAbi, HelmSplitterAbi, ERC20_ABI } from "@helmprotocol/sdk";
 import type { DB } from "./db.js";
 import type { Signer } from "./signer.js";
 import { describeRpcError } from "./chain/client.js";

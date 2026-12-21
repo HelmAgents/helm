@@ -6,7 +6,7 @@ cap, active hours, the approval queue, the freeze), and the agent's key can only
 withdraw, change a rule or approve its own trade.
 
 ```bash
-npx -y helm-mcp
+npx -y @helmprotocol/mcp
 ```
 
 ## Settings
@@ -35,30 +35,30 @@ npx -y helm-mcp
 Claude Desktop, Cursor (`~/.cursor/mcp.json`):
 
 ```json
-{ "mcpServers": { "helm": { "command": "npx", "args": ["-y", "helm-mcp"], "env": { "HELM_ACCOUNT": "0x...", "HELM_AGENT_KEY": "0x..." } } } }
+{ "mcpServers": { "helm": { "command": "npx", "args": ["-y", "@helmprotocol/mcp"], "env": { "HELM_ACCOUNT": "0x...", "HELM_AGENT_KEY": "0x..." } } } }
 ```
 
-Claude Code: `claude mcp add helm --env HELM_ACCOUNT=0x... --env HELM_AGENT_KEY=0x... -- npx -y helm-mcp`
+Claude Code: `claude mcp add helm --env HELM_ACCOUNT=0x... --env HELM_AGENT_KEY=0x... -- npx -y @helmprotocol/mcp`
 
 Codex (`~/.codex/config.toml`):
 
 ```toml
 [mcp_servers.helm]
 command = "npx"
-args = ["-y", "helm-mcp"]
+args = ["-y", "@helmprotocol/mcp"]
 env = { HELM_ACCOUNT = "0x...", HELM_AGENT_KEY = "0x..." }
 ```
 
-Clients that connect over the network: `npx -y helm-mcp --http 8765` serves the Streamable HTTP transport at
+Clients that connect over the network: `npx -y @helmprotocol/mcp --http 8765` serves the Streamable HTTP transport at
 `http://127.0.0.1:8765/mcp`; put your own HTTPS address in front of it.
 
 ## Another trading MCP, through Helm
 
 ```bash
-npx -y helm-mcp --wrap -- npx -y <another-robinhood-chain-trading-mcp>
+npx -y @helmprotocol/mcp --wrap -- npx -y <another-robinhood-chain-trading-mcp>
 ```
 
-helm-mcp starts the other server itself, passes its read tools through unchanged, and takes over every tool that would
+@helmprotocol/mcp starts the other server itself, passes its read tools through unchanged, and takes over every tool that would
 trade: the call's two tokens and amount are read from its arguments and run as a Helm swap with a reason, so the
 account's rules apply and the other server never signs anything. The Helm tools come along.
 

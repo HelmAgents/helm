@@ -1,7 +1,7 @@
 // Plain EIP-1193 wallet access, no wallet SDK. Wallets announce themselves (EIP-6963) or sit at window.ethereum; the
 // provider is read at the moment of the tap, never during render. The site hands transactions to the visitor's own
 // wallet to sign; it holds no key and sends nothing itself.
-import { ADD_CHAIN_PARAMS, CHAIN_ID, EXPLORER } from "helm-sdk";
+import { ADD_CHAIN_PARAMS, CHAIN_ID, EXPLORER } from "@helmprotocol/sdk";
 
 export interface Eip1193 {
   request(args: { method: string; params?: unknown[] | object }): Promise<unknown>;

@@ -3,7 +3,7 @@ import { openDb } from "../src/db.js";
 import { loadConfig } from "../src/config.js";
 import { ChainReader } from "../src/reader.js";
 import { BlockTimes } from "../src/chain/time.js";
-import { labelToBytes32, reasonHash } from "helm-sdk";
+import { labelToBytes32, reasonHash } from "@helmprotocol/sdk";
 import { accountLog } from "./helpers.js";
 
 const ACC = "0x1111111111111111111111111111111111111111";

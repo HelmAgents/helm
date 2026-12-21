@@ -3,7 +3,7 @@
 // change a rule or approve its own trade. Every swap carries a reason, stored with the trade.
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
-import { HelmClient, CODES, formatUnits, type Rules } from "helm-sdk";
+import { HelmClient, CODES, formatUnits, type Rules } from "@helmprotocol/sdk";
 
 export interface ServerOptions {
   account?: string;

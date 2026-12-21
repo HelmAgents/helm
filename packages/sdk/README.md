@@ -1,14 +1,14 @@
-# helm-sdk
+# @helmprotocol/sdk
 
 TypeScript client for [Helm](https://helmprotocol.fun) on Robinhood Chain: trade through a Helm account inside the rules
 its contract enforces, with a reason for every trade.
 
 ```bash
-npm i helm-sdk
+npm i @helmprotocol/sdk
 ```
 
 ```ts
-import { HelmClient } from "helm-sdk";
+import { HelmClient } from "@helmprotocol/sdk";
 
 const helm = new HelmClient({
   account: "0x...",                       // the Helm account

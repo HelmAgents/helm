@@ -13,7 +13,7 @@ for a swap. The account's contract checks every rule on every trade, and the mon
 | `HelmRouter` | Runs one swap for its caller and pays the output back to the caller only. Talks only to pools it can prove are real. |
 | `HelmRegistry` | The real stock tokens, WETH and USDG on Robinhood Chain with their Chainlink feeds, fixed at deployment. Answers prices and spots copied symbols. |
 | Engine | Reads the chain: accounts, trades, reasons, the queue. Sends approval pushes, scores agents, runs the burn keeper, serves the public API. |
-| `helm-mcp`, `helm-sdk`, `helm-agent` | How an agent or a program trades through an account. |
+| `@helmprotocol/mcp`, `@helmprotocol/sdk`, `helm-agent` | How an agent or a program trades through an account. |
 
 ## A trade, start to end
 

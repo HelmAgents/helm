@@ -1,7 +1,7 @@
 "use client";
 // The rule set as a form: a preset to start from (Careful, Normal, Degen) or every number by hand (Custom). Used to
 // create an account and to edit one. Dollar fields are whole USDG; the form keeps exact bigint values.
-import { PRESETS, type Rules } from "helm-sdk";
+import { PRESETS, type Rules } from "@helmprotocol/sdk";
 import { hhmm, usdg } from "@/lib/format";
 
 export type PresetKey = "careful" | "normal" | "degen" | "custom";

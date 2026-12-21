@@ -5,7 +5,7 @@
 import { useRouter } from "next/navigation";
 import { refreshAfterTx } from "@/lib/refresh";
 import { useState } from "react";
-import { KNOWN_TOKENS, parseUnits, type Rules } from "helm-sdk";
+import { KNOWN_TOKENS, parseUnits, type Rules } from "@helmprotocol/sdk";
 import { useWallet, WalletButton } from "../Wallet";
 import { injected, sendAll } from "@/lib/chain";
 import { depositEthTx, depositTokenTxs, emergencyTx, freezeTx, setGuardianTx, setRulesTx, setTokenTx, unfreezeTx, withdrawTx } from "@/lib/tx";

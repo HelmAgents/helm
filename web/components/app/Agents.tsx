@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 import { refreshAfterTx } from "@/lib/refresh";
 import { useMemo, useState } from "react";
 import { generatePrivateKey, privateKeyToAccount } from "viem/accounts";
-import { KNOWN_TOKENS, parseUnits, type Rules } from "helm-sdk";
+import { KNOWN_TOKENS, parseUnits, type Rules } from "@helmprotocol/sdk";
 import { useWallet, WalletButton } from "../Wallet";
 import { injected, sendAll } from "@/lib/chain";
 import { addAgentTx, removeAgentTx } from "@/lib/tx";

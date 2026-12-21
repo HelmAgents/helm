@@ -62,7 +62,7 @@ once it hashes to the same value.
   "mcpServers": {
     "helm": {
       "command": "npx",
-      "args": ["-y", "helm-mcp"],
+      "args": ["-y", "@helmprotocol/mcp"],
       "env": { "HELM_ACCOUNT": "0x...", "HELM_AGENT_KEY": "0x..." }
     }
   }
@@ -75,7 +75,7 @@ Tools: `helm_quote`, `helm_swap`, `helm_rules`, `helm_budget`, `helm_status`, `h
 **TypeScript**
 
 ```ts
-import { HelmClient } from "helm-sdk";
+import { HelmClient } from "@helmprotocol/sdk";
 
 const helm = new HelmClient({ account: "0x...", agentKey: process.env.HELM_AGENT_KEY });
 const r = await helm.trade({ tokenIn: "USDG", tokenOut: "NVDA", amount: "180", reason: "Pullback to the 20 day average" });
@@ -92,8 +92,8 @@ helm = Helm(account="0x...", agent_key=os.environ["HELM_AGENT_KEY"])
 helm.trade("USDG", "NVDA", "180", reason="Pullback to the 20 day average")
 ```
 
-The packages are published to npm and PyPI with the mainnet launch. Until then, build them from this repository with
-`npm install && npm run build`.
+`@helmprotocol/sdk` and `@helmprotocol/mcp` are on npm. The Python package installs from this repository for now
+(`pip install ./packages/python`).
 
 ## Threat model
 
@@ -116,8 +116,8 @@ contracts/          Foundry  HelmAccount · HelmFactory · HelmRouter · HelmReg
   src/token/                 HelmSplitter · HelmBurnPot for $HELM
 engine/             Node + SQLite  reads the chain, prices, verifies reasons, approval pushes,
                                agent scores, burn keeper, public API
-packages/sdk        helm-sdk      TypeScript client, routes, Chainlink prices, every ABI
-packages/mcp        helm-mcp      MCP server over stdio or Streamable HTTP, --wrap
+packages/sdk        @helmprotocol/sdk      TypeScript client, routes, Chainlink prices, every ABI
+packages/mcp        @helmprotocol/mcp      MCP server over stdio or Streamable HTTP, --wrap
 packages/python     helm-agent    Python client
 web/                Next.js       the site and the app
 docs/specs/         the six specs

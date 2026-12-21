@@ -1,7 +1,7 @@
 // Every transaction the app asks a wallet to sign, built here and nowhere else. The account's own contract enforces
 // who may call what; these only encode the call.
 import { encodeFunctionData, keccak256, toBytes } from "viem";
-import { HelmAccountAbi, HelmFactoryAbi, ERC20_ABI, labelToBytes32, type Rules } from "helm-sdk";
+import { HelmAccountAbi, HelmFactoryAbi, ERC20_ABI, labelToBytes32, type Rules } from "@helmprotocol/sdk";
 import type { Tx } from "./chain";
 
 const NATIVE = "0x0000000000000000000000000000000000000000" as const;

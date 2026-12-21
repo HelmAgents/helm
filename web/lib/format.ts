@@ -1,6 +1,6 @@
 // Every number on a page goes through these. Amounts arrive as decimal strings of the smallest unit and are read as
 // bigint; nothing multiplies a floating point amount.
-import { formatUnits, formatUsd } from "helm-sdk";
+import { formatUnits, formatUsd } from "@helmprotocol/sdk";
 
 export { formatUnits, formatUsd };
 

@@ -4,7 +4,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { decodeEventLog } from "viem";
-import { HelmFactoryAbi, PRESETS, PRESET_IDS, parseUnits, type Rules } from "helm-sdk";
+import { HelmFactoryAbi, PRESETS, PRESET_IDS, parseUnits, type Rules } from "@helmprotocol/sdk";
 import { useWallet, WalletButton } from "../Wallet";
 import { injected, sendAll, receipt, addressLink } from "@/lib/chain";
 import { createTx, saltFor } from "@/lib/tx";

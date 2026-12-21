@@ -4,7 +4,7 @@
 // subscribed to that account gets "Approval needed" with the trade in one sentence; tapping it opens the inbox.
 import webpush from "web-push";
 import { recoverMessageAddress } from "viem";
-import { formatUnits } from "helm-sdk";
+import { formatUnits } from "@helmprotocol/sdk";
 import { getMeta, setMeta, type DB } from "./db.js";
 import type { PriceReader } from "./prices.js";
 

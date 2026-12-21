@@ -4,7 +4,7 @@
 // the server that runs it). Without both it simulates every job and reports what it would have done.
 import { createWalletClient, http, type PublicClient, type WalletClient } from "viem";
 import { privateKeyToAccount } from "viem/accounts";
-import { robinhoodChain } from "helm-sdk";
+import { robinhoodChain } from "@helmprotocol/sdk";
 import type { Config } from "./config.js";
 import { onlyLocal } from "./chain/client.js";
 

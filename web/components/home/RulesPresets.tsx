@@ -1,8 +1,8 @@
 "use client";
-// The rules chapter's preset switch: the real presets the factory deploys (helm-sdk PRESETS), drawn as the design's
+// The rules chapter's preset switch: the real presets the factory deploys (@helmprotocol/sdk PRESETS), drawn as the design's
 // three cards. Custom shows a rule set an owner might write; every number in it is changeable in the app.
 import { useState } from "react";
-import { PRESETS, type Rules } from "helm-sdk";
+import { PRESETS, type Rules } from "@helmprotocol/sdk";
 import { hhmm, usdg } from "@/lib/format";
 
 type Key = "careful" | "normal" | "degen" | "custom";

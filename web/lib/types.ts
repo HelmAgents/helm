@@ -1,5 +1,5 @@
 // The engine's answers, written out by hand (engine/src/api.ts). Keep the two in step. Amounts are decimal strings.
-import type { TradeRow } from "helm-sdk";
+import type { TradeRow } from "@helmprotocol/sdk";
 
 export type { TradeRow };
 
@@ -183,6 +183,6 @@ export interface PracticeResult {
 }
 
 /** The engine's rules (amounts as strings) as the SDK's Rules (amounts as bigint). */
-export function toRules(r: RulesView): import("helm-sdk").Rules {
+export function toRules(r: RulesView): import("@helmprotocol/sdk").Rules {
   return { ...r, perTradeUsd: BigInt(r.perTradeUsd), perDayUsd: BigInt(r.perDayUsd), perWeekUsd: BigInt(r.perWeekUsd) };
 }

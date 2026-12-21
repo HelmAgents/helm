@@ -2,7 +2,7 @@
 // the queue, freezes, rules), in paced eth_getLogs ranges that split in half whenever the node refuses (over 10,000
 // results or its time budget), newest state written to SQLite. Nothing here sends anything.
 import { decodeEventLog, encodeEventTopics, type PublicClient } from "viem";
-import { HelmAccountAbi, HelmFactoryAbi, bytes32ToLabel } from "helm-sdk";
+import { HelmAccountAbi, HelmFactoryAbi, bytes32ToLabel } from "@helmprotocol/sdk";
 import type { Config } from "./config.js";
 import { getMeta, json, setMeta, type DB } from "./db.js";
 import { getLogsSplit, rawGetLogs, type RawLog } from "./chain/client.js";

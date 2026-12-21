@@ -13,7 +13,7 @@
     "@fontsource-variable/fraunces": "^5.2.8",
     "@fontsource-variable/manrope": "^5.2.8",
     "@fontsource/jetbrains-mono": "^5.2.8",
-    "helm-sdk": "*",
+    "@helmprotocol/sdk": "*",
     "next": "16.5.1",
     "react": "19.3.1",
     "react-dom": "19.3.1",
