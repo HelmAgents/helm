@@ -17,8 +17,8 @@ export const metadata: Metadata = {
   title: { default: SITE.title, template: "%s | Helm" },
   description: SITE.description,
   metadataBase: new URL(SITE.url),
-  openGraph: { title: SITE.title, description: SITE.description, siteName: SITE.name, type: "website", images: [{ url: "/og.png", width: 1200, height: 630, alt: "Helm" }] },
-  twitter: { card: "summary_large_image", title: SITE.title, description: SITE.description, images: ["/og.png"] },
+  openGraph: { title: SITE.title, description: SITE.description, siteName: SITE.name, type: "website", images: [{ url: "/og.png?v=2", width: 1200, height: 630, alt: "Helm" }] },
+  twitter: { card: "summary_large_image", title: SITE.title, description: SITE.description, images: ["/og.png?v=2"] },
   manifest: "/manifest.webmanifest",
 };
 
