@@ -11,11 +11,14 @@ import { createTx, saltFor } from "@/lib/tx";
 import { RulesForm, rulesProblem, type PresetKey } from "./RulesForm";
 import { shortAddr } from "@/lib/format";
 
+/** Prefilled guardian: Helm's own watch wallet. A guardian can only freeze; the owner can change or remove it. */
+const HELM_GUARDIAN = "0x9b14fe410D71A05b43634cdC05EC942acdf33183";
+
 export function CreateAccount({ factory }: { factory: string | null }) {
   const w = useWallet();
   const [preset, setPreset] = useState<PresetKey>("normal");
   const [rules, setRules] = useState<Rules>(PRESETS.normal);
-  const [guardian, setGuardian] = useState("");
+  const [guardian, setGuardian] = useState(HELM_GUARDIAN);
   const [deposit, setDeposit] = useState("");
   const [step, setStep] = useState<{ text: string; kind: "" | "err" | "ok" }>({ text: "", kind: "" });
   const [made, setMade] = useState<string | null>(null);
@@ -73,8 +76,8 @@ export function CreateAccount({ factory }: { factory: string | null }) {
         <div className="inline2" style={{ marginTop: 18 }}>
           <div className="field">
             <label htmlFor="guardian">Guardian wallet (optional)</label>
-            <input id="guardian" className="input mono" placeholder="0x... a second wallet of yours" value={guardian} onChange={(e) => setGuardian(e.target.value)} />
-            <small>It can freeze the account, nothing else.</small>
+            <input id="guardian" className="input mono" placeholder="0x... a second wallet of yours, or leave empty" value={guardian} onChange={(e) => setGuardian(e.target.value)} />
+            <small>Helm's watch wallet by default. It can freeze the account, nothing else. Change it to your own wallet or clear it.</small>
           </div>
           <div className="field">
             <label htmlFor="deposit">First deposit (optional)</label>

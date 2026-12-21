@@ -32,5 +32,9 @@ set to the value now and the window starts again. A deposit or a withdrawal star
 
 ## The guardian
 
+The create form fills in Helm's watch wallet (0x9b14fe410D71A05b43634cdC05EC942acdf33183) as the guardian by default, so a
+freeze can come fast if something looks wrong. Like any guardian it can only freeze: it cannot unfreeze, withdraw, change a
+rule or trade. The owner can replace it with a wallet of their own or remove it, at creation or any time after.
+
 One address, set by the owner (zero for none). It can call `freeze()` and nothing else. The owner can replace or clear
 it at any time. A good guardian is a second wallet of the owner's, kept somewhere else, or a monitoring service.
