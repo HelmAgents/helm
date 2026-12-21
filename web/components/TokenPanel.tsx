@@ -3,6 +3,10 @@
 import type { TokenState } from "@/lib/types";
 import { amount, day, clock, shortAddr } from "@/lib/format";
 import { txLink } from "@/lib/chain";
+import { BurnCountdown } from "./BurnCountdown";
+
+/** The 10,000,000 $HELM dev burn at launch, sent to the dead address: out of circulation for good. */
+const DEV_BURN = 10_000_000n * 10n ** 18n;
 
 interface Props {
   token: { deployed: boolean; splitter: string | null; burnPot: string | null; token: TokenState | null; keeper: { at: number; job: string; outcome: string; detail: string; tx: string | null }[] };
@@ -65,15 +69,22 @@ export function TokenPanel({ token }: Props) {
         <div>
           <span className="label">Burned so far</span>
           <div className="big">
-            {amount(t.burned, 18, 0)}
+            {amount((BigInt(t.burned || "0") + DEV_BURN).toString(), 18, 0)}
             <small>HELM</small>
           </div>
         </div>
         <div>
-          <span className="label">Supply now</span>
+          <span className="label">Circulating supply</span>
           <div className="big">
-            {t.totalSupply ? amount(t.totalSupply, 18, 0) : "none"}
+            {t.totalSupply ? amount((BigInt(t.totalSupply) - DEV_BURN).toString(), 18, 0) : "none"}
             <small>HELM</small>
+          </div>
+        </div>
+        <div>
+          <span className="label">Next burn in</span>
+          <div className="big">
+            <BurnCountdown at={t.nextBurnAt} />
+            <small>{amount(t.potEth, 18, 4)} ETH in the pot</small>
           </div>
         </div>
       </div>
