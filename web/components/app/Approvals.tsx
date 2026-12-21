@@ -48,7 +48,8 @@ export function Inbox({ account, owner, queue, perTrade, focus, chainNow }: { ac
           const r = await fetch("/api/engine/quote?tokenIn=" + q.symbolIn + "&tokenOut=" + q.symbolOut + "&amount=" + amount(q.amountIn, q.decimalsIn, 18).replace(/,/g, ""));
           const j = (await r.json()) as { routes?: { out: string | null }[] };
           const best = j.routes?.map((x) => (x.out ? BigInt(x.out) : 0n)).reduce((a, b) => (b > a ? b : a), 0n) ?? 0n;
-          if (best > 0n) minOut = (best * 995n) / 1000n;
+          // never below what the agent asked for: that floor already passed the fair-price rule when it was queued
+          if (best > 0n) { const fresh = (best * 995n) / 1000n; if (fresh > minOut) minOut = fresh; }
         } catch {}
         tx = approveTx(account as `0x${string}`, BigInt(q.id), minOut);
       } else tx = declineTx(account as `0x${string}`, BigInt(q.id));
