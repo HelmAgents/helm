@@ -2,6 +2,8 @@
 // Phase 49: the approvals inbox. Trades over a limit wait here on chain until the owner approves (runs it, with a
 // minimum output from a fresh quote) or declines, or until they expire. Approval pushes to this device can be turned
 // on here: the browser subscribes, the owner's wallet signs one message, and the engine sends "Approval needed".
+import { useRouter } from "next/navigation";
+import { refreshAfterTx } from "@/lib/refresh";
 import { useEffect, useState } from "react";
 import { useWallet, WalletButton } from "../Wallet";
 import { injected, sendAll, txLink } from "@/lib/chain";
@@ -32,6 +34,7 @@ export function Inbox({ account, owner, queue, perTrade, focus, chainNow }: { ac
   const waiting = queue.filter((q) => q.status === "waiting" && q.expiresAt > now);
   const done = queue.filter((q) => !(q.status === "waiting" && q.expiresAt > now)).slice(0, 12);
 
+  const router = useRouter();
   async function act(q: QueueRow, yes: boolean) {
     const p = injected();
     if (!p || !w.address) return;
@@ -50,6 +53,7 @@ export function Inbox({ account, owner, queue, perTrade, focus, chainNow }: { ac
         tx = approveTx(account as `0x${string}`, BigInt(q.id), minOut);
       } else tx = declineTx(account as `0x${string}`, BigInt(q.id));
       await sendAll(p, w.address, [tx], (s) => say(s));
+      refreshAfterTx(router);
       say(yes ? "Approved. The trade ran." : "Declined. Nothing moved.", "ok");
     } catch (e) {
       say((e as Error).message, "err");

@@ -2,6 +2,8 @@
 // Phase 47: connect an agent. The key is made here, in this browser, shown once and never sent anywhere: only its
 // address goes on chain, with the agent's own budget, expiry and token list. Then the setup for the AI it goes into,
 // with the key already filled in. The list shows every agent's budget use and lets the owner revoke one at once.
+import { useRouter } from "next/navigation";
+import { refreshAfterTx } from "@/lib/refresh";
 import { useMemo, useState } from "react";
 import { generatePrivateKey, privateKeyToAccount } from "viem/accounts";
 import { KNOWN_TOKENS, parseUnits, type Rules } from "helm-sdk";
@@ -39,6 +41,7 @@ export function AgentsPanel({ account, owner, rules, agents, engine }: { account
   const address = useMemo(() => (key ? privateKeyToAccount(key).address.toLowerCase() : null), [key]);
   const stocks = KNOWN_TOKENS.filter((t) => t.kind === "stock").slice(0, 12);
 
+  const router = useRouter();
   async function add() {
     const p = injected();
     if (!p || !w.address || !key || !address) return;
@@ -53,6 +56,7 @@ export function AgentsPanel({ account, owner, rules, agents, engine }: { account
         parseUnits(gas || "0", 18),
       );
       await sendAll(p, w.address, [tx], (s) => setStep({ text: s, kind: "" }));
+      refreshAfterTx(router);
       setAdded(true);
       setStep({ text: label + " can trade now, inside your rules.", kind: "ok" });
     } catch (e) {
@@ -65,6 +69,7 @@ export function AgentsPanel({ account, owner, rules, agents, engine }: { account
     if (!p || !w.address) return;
     try {
       await sendAll(p, w.address, [removeAgentTx(account as `0x${string}`, k as `0x${string}`)], (s) => setStep({ text: s, kind: "" }));
+      refreshAfterTx(router);
       setStep({ text: "Revoked. That key can no longer trade.", kind: "ok" });
     } catch (e) {
       setStep({ text: (e as Error).message, kind: "err" });

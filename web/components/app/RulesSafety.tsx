@@ -2,6 +2,8 @@
 // Phase 50: the owner's controls. Freeze and unfreeze, withdraw (to the owner, the only destination there is), the
 // emergency withdraw, the rules, the guardian, custom tokens, and deposits. Every button is one wallet transaction;
 // the account contract checks it is the owner asking.
+import { useRouter } from "next/navigation";
+import { refreshAfterTx } from "@/lib/refresh";
 import { useState } from "react";
 import { KNOWN_TOKENS, parseUnits, type Rules } from "helm-sdk";
 import { useWallet, WalletButton } from "../Wallet";
@@ -29,11 +31,13 @@ export function RulesSafety({ account, owner, guardian, frozen, frozenReason, ru
   const [step, setStep] = useState<{ where: string; text: string; kind: "" | "err" | "ok" }>({ where: "", text: "", kind: "" });
   const A = account as `0x${string}`;
 
+  const router = useRouter();
   async function run(where: string, txs: Parameters<typeof sendAll>[2], done: string) {
     const p = injected();
     if (!p || !w.address) return;
     try {
       await sendAll(p, w.address, txs, (s) => setStep({ where, text: s, kind: "" }));
+      refreshAfterTx(router);
       setStep({ where, text: done, kind: "ok" });
     } catch (e) {
       setStep({ where, text: (e as Error).message, kind: "err" });
