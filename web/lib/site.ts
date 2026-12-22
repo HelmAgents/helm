@@ -24,6 +24,7 @@ export const NAV = [
 export const APP_NAV = [
   { href: "/app", label: "Overview" },
   { href: "/app/agents", label: "Agents" },
+  { href: "/app/autopilot", label: "Autopilot" },
   { href: "/app/feed", label: "Trades" },
   { href: "/app/approvals", label: "Approvals" },
   { href: "/app/rules", label: "Rules and safety", short: "Rules" },

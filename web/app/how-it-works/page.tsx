@@ -198,6 +198,31 @@ export default function HowItWorks() {
               <p className="cs">Each account sets how long a trade may wait. At most 32 wait at once, so no agent can flood you.</p>
             </div>
           </div>
+          <div className="ch-head rv" style={{ marginTop: 110 }}>
+            <div>
+              <div className="ch-no">
+                <span className="flag"></span>05 · Autopilot
+              </div>
+              <h2>
+                No AI of your own? <em>Set the course.</em>
+              </h2>
+            </div>
+            <p>Autopilot is one more agent on your account, with built-in strategies in place of an AI. It adds no contract and gets no special way in.</p>
+          </div>
+          <div className="grid2">
+            <div className="card pad rv">
+              <span className="label">Four strategies</span>
+              <h3 className="ct">Schedule, mix, dip, exit</h3>
+              <p className="cs">Buy the same amount every day or week. Keep up to three tokens at their share. Buy a drop from the recent high. Sell a position at a gain or a loss against its average cost.</p>
+            </div>
+            <div className="card pad rv" style={{ ["--d" as string]: ".1s" }}>
+              <span className="label">The same rules</span>
+              <h3 className="ct">One key, your budgets</h3>
+              <p className="cs">
+                Its key can only ask the account for a swap, inside your rules and its own budgets. Over a limit it waits for you, a frozen account refuses it, and you revoke it in one transaction. <Link href="/docs/autopilot" className="sea">How Autopilot works</Link>
+              </p>
+            </div>
+          </div>
           <div className="cta rv" style={{ marginTop: 40 }}>
             <Link className="btn btn-ink" href="/app/create">
               Create your account

@@ -266,8 +266,9 @@ a.tx:hover{text-decoration:underline}
   .stats>div:nth-child(even){border-left:1px solid var(--line)}
   .stats .big{font-size:30px}
   .pad{padding:20px 18px 22px}
-  .appbar{margin:0 0 22px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:6px}
-  .appbar a{padding:10px 6px;font-size:13px;white-space:nowrap;text-align:center}
+  .appbar{margin:0 0 22px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;padding:6px}
+  .appbar a{padding:10px 2px;font-size:13px;white-space:nowrap;text-align:center;grid-column:span 3}
+  .appbar a:nth-child(n+5){grid-column:span 4}
   .appbar a .full:not(:last-child){display:none}
   .appbar a .short{display:inline}
   .appbar .acct{display:none}
@@ -328,3 +329,35 @@ a.tx:hover{text-decoration:underline}
 /* the money path figure: drawn wide on screens, and top to bottom on phones so its words stay readable */
 .flowfig.tall{display:none;max-width:360px;margin:0 auto}
 @media (max-width:760px){.flowfig.wide{display:none}.flowfig.tall{display:block}}
+
+/* autopilot: strategy cards with a switch, and the runs list */
+.tog{width:44px;height:26px;border-radius:13px;background:rgba(127,140,150,.45);position:relative;flex:none;transition:background .25s}
+.tog::after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:10px;background:#fff;transition:transform .25s}
+.tog[aria-checked="true"]{background:var(--sea)}
+.tog[aria-checked="true"]::after{transform:translateX(18px)}
+.tog:disabled{opacity:.5;cursor:not-allowed}
+.aphead{display:flex;justify-content:space-between;align-items:center;min-height:26px}
+.apcard .form{flex:1}
+.apfoot{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;margin-top:20px;padding-top:16px;border-top:1px solid var(--line-2)}
+.apnext{display:flex;flex-direction:column;gap:6px;font-size:13.5px;color:var(--muted);min-width:0}
+.apfoot .btn{flex:none}
+.apcard .stepline{margin-top:10px}
+.apcard .select{appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--faint) 50%),linear-gradient(135deg,var(--faint) 50%,transparent 50%);background-position:calc(100% - 19px) 50%,calc(100% - 14px) 50%;background-size:5px 5px;background-repeat:no-repeat;padding-right:36px}
+.aprun{display:grid;grid-template-columns:118px minmax(0,1fr) 200px;gap:22px;align-items:center;padding:16px 30px;border-bottom:1px solid var(--line-2);font-size:14px}
+.aprun:last-child{border-bottom:0}
+.aprun.h{font-family:var(--mono);font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--faint);padding-top:13px;padding-bottom:13px;background:var(--paper-2)}
+.aprun.h span:last-child{text-align:right}
+.aprun .t{font-family:var(--mono);font-size:12.5px;color:var(--muted)}
+.aprun .what{display:flex;flex-direction:column;gap:4px;min-width:0}
+.aprun .what b{font-family:var(--mono);font-weight:500;font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--faint)}
+.aprun q{font-family:var(--serif);font-style:italic;font-size:16px;line-height:1.35;color:var(--ink);quotes:"\201C" "\201D"}
+.aprun small{font-size:13px;color:var(--muted)}
+.aprun .out{text-align:right}
+.aprun.new{animation:rowin .9s cubic-bezier(.2,.7,.2,1) both}
+@media (max-width:760px){
+  .aprun{grid-template-columns:1fr;gap:8px;padding:16px 18px}
+  .aprun.h{display:none}
+  .aprun .out{text-align:left}
+  .apfoot{flex-direction:column;align-items:stretch}
+  .apfoot .btn{justify-content:center}
+}

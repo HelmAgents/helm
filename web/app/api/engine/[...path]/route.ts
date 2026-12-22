@@ -1,12 +1,13 @@
 // The browser's way to the engine: /api/* only, passed through (the event stream included). POST reaches only the
-// three writes the engine has (practice checks, agent reasons, approval push subscriptions). The engine itself never
-// needs a public address.
+// writes the engine has (practice checks, agent reasons, approval push subscriptions, and an owner's signed change to
+// their account's Autopilot). The engine itself never needs a public address.
 import { ENGINE_URL } from "@/lib/data";
 
 export const dynamic = "force-dynamic";
 
 const SAFE = /^[a-zA-Z0-9/_:.-]+$/;
 const POSTS = new Set(["practice/check", "reasons", "push/subscribe", "push/unsubscribe"]);
+const AUTOPILOT = /^accounts\/0x[0-9a-fA-F]{40}\/autopilot$/;
 
 /** Who the visitor is, passed on so the engine's per-address limit counts the visitor, not this server. */
 function fwd(req: Request): Record<string, string> {
@@ -39,7 +40,7 @@ export async function POST(req: Request, ctx: { params: Promise<{ path: string[]
   const { path } = await ctx.params;
   const p = path.join("/").replace(/^api\//, "");
   const url = target(path, req);
-  if (!url || !POSTS.has(p)) return Response.json({ error: "not found" }, { status: 404 });
+  if (!url || !(POSTS.has(p) || AUTOPILOT.test(p))) return Response.json({ error: "not found" }, { status: 404 });
   const body = await req.text();
   if (body.length > 64 * 1024) return Response.json({ error: "body too large" }, { status: 413 });
   try {

@@ -29,7 +29,7 @@ for a swap. The account's contract checks every rule on every trade, and the mon
 
 ## Start here
 
-- Owners: [create an account](/app/create), then [connect an agent](/app/agents).
+- Owners: [create an account](/app/create), then [connect an agent](/app/agents) or turn on [Autopilot](/docs/autopilot).
 - Agents: the [MCP server](/docs/mcp).
 - Programs: the [TypeScript SDK](/docs/sdk) or the [Python package](/docs/python).
 - Everything public: the [API](/docs/api).

@@ -2,7 +2,7 @@
 // an empty state that says why. Twelve seconds: the engine answers from memory, but a chain read can be slow.
 import { cache } from "react";
 import { connection } from "next/server";
-import type { AccountView, AgentScore, Alert, Deployment, HoldLine, PriceRow, QueueRow, Series, Status, TokenState, TradeRow } from "./types";
+import type { AccountView, AgentScore, AutopilotRun, AutopilotView, Alert, Deployment, HoldLine, PriceRow, QueueRow, Series, Status, TokenState, TradeRow } from "./types";
 
 export const ENGINE_URL = (process.env.ENGINE_URL || "http://127.0.0.1:8890").replace(/\/$/, "");
 const TIMEOUT_MS = 12_000;
@@ -36,6 +36,8 @@ export const getQueue = cache((a: string) => get<{ queue: QueueRow[]; now?: numb
 export const getAlerts = cache((a: string) => get<{ alerts: Alert[] }>("/api/accounts/" + a + "/alerts", { alerts: [] }));
 export const getSeries = cache((a: string) => get<Series>("/api/accounts/" + a + "/series?days=30", { account: a, agents: [], points: [] }));
 export const getEvents = cache((a: string) => get<{ events: { block: number; time: number; name: string; args: string; tx: string }[] }>("/api/accounts/" + a + "/events?limit=60", { events: [] }));
+export const getAutopilot = cache((a: string) => get<AutopilotView>("/api/accounts/" + a + "/autopilot", { account: a, available: false, trading: false, enabled: false, note: null, key: null, keyState: "none", gasWei: null, strategies: [], at: 0 }));
+export const getAutopilotRuns = cache((a: string) => get<{ runs: AutopilotRun[]; now?: number }>("/api/accounts/" + a + "/autopilot/runs?limit=40", { runs: [] }));
 
 export const ADDRESS = /^0x[0-9a-fA-F]{40}$/;
 export function accountParam(sp: Record<string, string | string[] | undefined>): string | null {

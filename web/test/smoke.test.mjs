@@ -49,7 +49,7 @@ after(() => {
 
 const text = (html) => html.replace(/<script[\s\S]*?<\/script>/g, "").replace(/<style[\s\S]*?<\/style>/g, "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
 const A = "?account=" + fx.account;
-const PAGES = ["/", "/how-it-works", "/feed", "/practice", "/compare", "/token", "/status", "/docs", "/docs/rules", "/docs/mcp", "/docs/sdk", "/docs/python", "/docs/adapters", "/docs/api", "/docs/contracts", "/own-risk", "/terms", "/privacy", "/app", "/app/create", "/app" + A, "/app/agents" + A, "/app/feed" + A, "/app/approvals" + A, "/app/rules" + A, "/app/portfolio" + A];
+const PAGES = ["/", "/how-it-works", "/feed", "/practice", "/compare", "/token", "/status", "/docs", "/docs/rules", "/docs/autopilot", "/docs/mcp", "/docs/sdk", "/docs/python", "/docs/adapters", "/docs/api", "/docs/contracts", "/own-risk", "/terms", "/privacy", "/app", "/app/create", "/app" + A, "/app/agents" + A, "/app/autopilot" + A, "/app/feed" + A, "/app/approvals" + A, "/app/rules" + A, "/app/portfolio" + A];
 
 test("every page answers with the header and footer chrome", async () => {
   for (const base of [SITE, SITE2]) {
@@ -98,6 +98,33 @@ test("the account pages show the engine's real data", async () => {
   const feed = text(await (await fetch(SITE + "/app/feed" + A)).text());
   const t = fx["/api/accounts/" + fx.account + "/trades"].trades.find((x) => x.reason);
   if (t) assert.ok(feed.includes(t.reason.slice(0, 30)), "a reason is shown");
+});
+
+test("the Autopilot page shows the key's limits, every strategy and each run's outcome", async () => {
+  const html = await (await fetch(SITE + "/app/autopilot" + A)).text();
+  const t = text(html);
+  assert.match(t, /This key can only trade inside your rules, and you can revoke it at any time/);
+  for (const name of ["Buy on a schedule", "Keep a mix", "Buy when it drops", "Sell at a gain or a loss"]) assert.ok(t.includes(name), "strategy card " + name);
+  assert.equal((html.match(/role="switch"/g) || []).length, 4, "a switch on each of the four cards");
+  assert.match(html, /role="switch" aria-checked="true" aria-label="DCA on"/);
+  assert.match(html, /role="switch" aria-checked="false" aria-label="Exit rules off"/);
+  assert.ok(t.includes("Buys 50 USDG of NVDA every Monday at 14h UTC."), "the next run");
+  assert.ok(t.includes("Autopilot DCA, weekly 50 USDG into NVDA."), "a run's reason");
+  for (const outcome of ["Done", "Waiting for approval", "Refused"]) assert.ok(t.includes(outcome), "outcome " + outcome);
+  assert.ok(t.includes("Rule IsFrozen."), "the rule that refused");
+  assert.doesNotMatch(html, /sealed|privateKey/);
+  assert.match(html, /href="\/app\/autopilot\?account=/, "the tab in the account's menu");
+  // an engine without Autopilot: the page says so and the other pages carry on
+  const off = text(await (await fetch(SITE2 + "/app/autopilot" + A)).text());
+  assert.match(off, /Autopilot is not running here yet|No Helm account at this address/);
+});
+
+test("an owner's signed Autopilot change reaches the engine; nothing else is let through", async () => {
+  const r = await fetch(SITE + "/api/engine/accounts/" + fx.account + "/autopilot", { method: "POST", headers: { "content-type": "application/json" }, body: "{}" });
+  assert.notEqual(r.status, 404, "the proxy passes it on (the stand-in engine answers)");
+  assert.equal((await fetch(SITE + "/api/engine/accounts/" + fx.account + "/autopilot/runs", { method: "POST", body: "{}" })).status, 404);
+  assert.equal((await fetch(SITE + "/api/engine/accounts/" + fx.account, { method: "POST", body: "{}" })).status, 404);
+  assert.equal((await fetch(SITE + "/api/engine/accounts/nope/autopilot", { method: "POST", body: "{}" })).status, 404);
 });
 
 test("an engine with nothing deployed gives empty states that say why", async () => {

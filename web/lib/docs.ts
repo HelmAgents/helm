@@ -9,6 +9,7 @@ export const DOCS = [
   { slug: "approvals", title: "Approvals" },
   { slug: "freeze", title: "Freeze" },
   { slug: "safety", title: "Safety" },
+  { slug: "autopilot", title: "Autopilot" },
   { slug: "mcp", title: "MCP server" },
   { slug: "sdk", title: "TypeScript SDK" },
   { slug: "python", title: "Python" },

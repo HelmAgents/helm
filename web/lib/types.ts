@@ -186,3 +186,45 @@ export interface PracticeResult {
 export function toRules(r: RulesView): import("@helmprotocol/sdk").Rules {
   return { ...r, perTradeUsd: BigInt(r.perTradeUsd), perDayUsd: BigInt(r.perDayUsd), perWeekUsd: BigInt(r.perWeekUsd) };
 }
+
+/** Autopilot (engine/src/autopilot): what anyone may read of an account's Autopilot. Never a key, only its address. */
+export interface AutopilotStrategy {
+  kind: "dca" | "rebalance" | "dip" | "exit";
+  enabled: boolean;
+  params: Record<string, unknown>;
+  watch: string | null;
+  nextRunAt: number | null;
+  updatedAt: number;
+}
+
+export interface AutopilotView {
+  account: string;
+  available: boolean;
+  trading: boolean;
+  enabled: boolean;
+  note: string | null;
+  key: string | null;
+  keyState: "none" | "not-added" | "active" | "revoked";
+  gasWei: string | null;
+  strategies: AutopilotStrategy[];
+  at: number;
+}
+
+export interface AutopilotRun {
+  id: number;
+  kind: "dca" | "rebalance" | "dip" | "exit" | "system";
+  token: string | null;
+  at: number;
+  status: "pending" | "done" | "queued" | "refused";
+  queueStatus: string | null;
+  reason: string;
+  rule: string | null;
+  detail: string | null;
+  tokenIn: string | null;
+  tokenOut: string | null;
+  amountIn: string | null;
+  amountOut: string | null;
+  tx: string | null;
+  queueId: number | null;
+  seen: number;
+}
