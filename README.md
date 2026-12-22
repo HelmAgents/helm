@@ -37,6 +37,10 @@ trading. Helm sits between the two: the agent trades on its own, inside limits i
 | **Freeze** | By the owner, by a guardian wallet, or by the account itself after a loss over your limit or trading too fast |
 | **Emergency withdraw** | Everything to the owner, frozen or not, reading no price and calling no pool |
 
+No AI of your own? **Autopilot** is one more agent on the account with built-in strategies: buy on a schedule, keep a
+mix, buy a drop, sell at a gain or a loss. Its key can only trade inside the same rules and its own budgets, and you
+revoke it like any agent's. See [the docs](web/content/docs/autopilot.md).
+
 Every trade carries the agent's reason. Its hash is written on chain with the trade, and the text is shown next to it
 once it hashes to the same value.
 
@@ -115,7 +119,7 @@ The full specs are in [docs/specs](docs/specs): account, rules, approvals, freez
 contracts/          Foundry  HelmAccount · HelmFactory · HelmRouter · HelmRegistry · HelmPresets
   src/token/                 HelmSplitter · HelmBurnPot for $HELM
 engine/             Node + SQLite  reads the chain, prices, verifies reasons, approval pushes,
-                               agent scores, burn keeper, public API
+                               agent scores, burn keeper, Autopilot, public API
 packages/sdk        @helmprotocol/sdk      TypeScript client, routes, Chainlink prices, every ABI
 packages/mcp        @helmprotocol/mcp      MCP server over stdio or Streamable HTTP, --wrap
 packages/python     helm-agent    Python client
@@ -139,17 +143,19 @@ transaction goes to the local fork only.
 |---|---|
 | Contracts: unit, fuzz, invariant, hostile agent, fork | 107 |
 | Rehearsal on a fork of mainnet, nothing seeded | 24 checks |
-| SDK | 17 |
+| Autopilot rehearsal on a fork of mainnet, real pools | 24 checks |
+| SDK | 20 |
 | MCP server | 8 |
-| Engine | 18 |
+| Engine | 77 |
 | Python | 7 |
-| Site against a stand-in engine | 7 |
+| Site against a stand-in engine | 9 |
 
 ```bash
 cd contracts && forge test                                      # fork tests skip without RPC_URL
 npm test                                                        # SDK, MCP, engine, site
 packages/python/.venv/bin/python -m unittest discover -s packages/python/tests
 cd engine && npx tsx scripts/rehearsal.ts                       # every check on a fork
+cd engine && npx tsx scripts/autopilot-rehearsal.ts             # Autopilot end to end on a fork
 ```
 
 ## License
