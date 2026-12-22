@@ -15,6 +15,8 @@ import { Keeper } from "./keeper.js";
 import { makeSigner, sendingMode } from "./signer.js";
 import { Feed } from "./feed.js";
 import { backfillHolds } from "./history.js";
+import { Autopilot } from "./autopilot/index.js";
+import type { Ports } from "./autopilot/scheduler.js";
 
 const PARTS = ["chain", "prices", "keeper"] as const;
 type Part = (typeof PARTS)[number];
@@ -28,6 +30,7 @@ export class App {
   readonly alerts: Alerts;
   readonly keeper: Keeper;
   readonly feed = new Feed();
+  readonly autopilot: Autopilot;
   readonly mode: { mode: string; why: string };
   readonly signerAddress: string | null;
   head = 0n;
@@ -41,13 +44,14 @@ export class App {
   private lastPrices = 0;
   private lastKeeper = 0;
   private lastHistory = 0;
+  private lastAutopilot = 0;
   private timer: NodeJS.Timeout | null = null;
 
   constructor(
     readonly db: DB,
     readonly client: PublicClient,
     readonly cfg: Config,
-    opts: { urls?: string[]; pushSender?: Sender } = {},
+    opts: { urls?: string[]; pushSender?: Sender; autopilotPorts?: Ports } = {},
   ) {
     const urls = opts.urls ?? rpcUrls();
     this.times = new BlockTimes(db, client);
@@ -61,6 +65,7 @@ export class App {
     this.signerAddress = signer?.address ?? null;
     this.keeper = new Keeper(db, client, signer, (signer?.address ?? "0x000000000000000000000000000000000000dEaD") as `0x${string}`, cfg.contracts);
     this.local = onlyLocal(urls);
+    this.autopilot = new Autopilot(db, client, this.prices, cfg, urls, { ports: opts.autopilotPorts });
     this.reader.listeners.push((e) => {
       this.feed.publish(e.name, e);
       // a queued trade read live (not from an old backfill) goes to the owner's phone
@@ -122,6 +127,18 @@ export class App {
         if (this.signerAddress) this.keeperBalance = await this.client.getBalance({ address: this.signerAddress as `0x${string}` });
         this.lastKeeper = Date.now();
       });
+    }
+    // Autopilot looks at its strategies only right after a clean read of the chain: it settles its runs from what the
+    // reader stored, so it never acts on a stale picture
+    if (this.autopilot.trading && !this.errors.has("chain") && Date.now() - this.lastAutopilot > this.cfg.autopilotMs) {
+      this.lastAutopilot = Date.now();
+      try {
+        const r = await this.autopilot.tick();
+        this.errors.delete("autopilot");
+        if (r.started) this.feed.publish("autopilot", r);
+      } catch (e) {
+        this.fail("autopilot", e);
+      }
     }
     const now = Math.floor(Date.now() / 1000);
     const runs = this.db.prepare("SELECT job, outcome, detail FROM keeper_runs ORDER BY id DESC LIMIT 50").all() as { job: string; outcome: string; detail: string }[];
@@ -217,6 +234,7 @@ export class App {
       prices: { count: this.prices.all().length, ageSeconds: this.prices.last ? now - this.prices.last : null },
       keeper: { mode: this.mode.mode, why: this.mode.why, address: this.signerAddress, balanceWei: this.keeperBalance?.toString() ?? null, recent: this.keeper.recent(20) },
       token: this.keeper.lastToken,
+      autopilot: this.autopilot.info(),
       alerts: this.current,
       track,
       listeners: this.feed.listeners,

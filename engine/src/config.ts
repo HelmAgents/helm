@@ -42,6 +42,11 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env) {
     keeperKey: env.HELM_KEEPER_KEY || "",
     keeperAccount: env.HELM_KEEPER_ACCOUNT || "",
     keeperSend: env.HELM_KEEPER_SEND === "1",
+    /** Autopilot (src/autopilot): the secret its keys are sealed with, whether this host may trade with them, and how
+     *  often it looks at the strategies */
+    autopilotSecret: env.HELM_AUTOPILOT_SECRET || "",
+    autopilotSend: env.HELM_AUTOPILOT_SEND === "1",
+    autopilotMs: Math.max(2000, Number(env.HELM_AUTOPILOT_MS || 30_000)),
     alertWebhook: env.HELM_ALERT_WEBHOOK || "",
     /** where a tapped approval push opens (the site's approvals inbox) */
     siteUrl: (env.HELM_SITE_URL || "https://helmprotocol.fun").replace(/\/+$/, ""),

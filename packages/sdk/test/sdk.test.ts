@@ -152,3 +152,22 @@ describe("routes and errors", () => {
     expect(explainRevert({ shortMessage: "boom" }).code).toBe("Reverted");
   });
 });
+
+import { autopilotMessage, autopilotPayloadHash, canonicalJson, dcaSlot } from "../src/autopilot.js";
+
+describe("Autopilot's signed changes", () => {
+  it("hashes the same settings to the same value whatever the key order", () => {
+    expect(canonicalJson({ b: 1, a: [{ d: null, c: "x" }], z: undefined })).toBe('{"a":[{"c":"x","d":null}],"b":1}');
+    expect(autopilotPayloadHash({ kind: "dca", params: { token: "NVDA", hour: 14 } })).toBe(autopilotPayloadHash({ params: { hour: 14, token: "NVDA" }, kind: "dca" }));
+    expect(autopilotPayloadHash({ kind: "dca", params: { token: "NVDA", hour: 14 } })).not.toBe(autopilotPayloadHash({ kind: "dca", params: { token: "NVDA", hour: 15 } }));
+  });
+  it("the message names the chain, the account, the action, the settings and an expiry", () => {
+    const m = autopilotMessage({ account: "0xABCDEF0000000000000000000000000000000001", action: "set", payload: { kind: "dca" }, nonce: "abcdef0123456789", expires: 1_800_000_000 });
+    expect(m.split("\n")).toEqual(["Helm Autopilot", "chain 4663", "account 0xabcdef0000000000000000000000000000000001", "action set", "payload " + autopilotPayloadHash({ kind: "dca" }), "nonce abcdef0123456789", "expires 1800000000"]);
+  });
+  it("a weekly DCA's slot falls on its weekday (Monday is 0)", () => {
+    const monday = 1_767_571_200;
+    expect(dcaSlot({ interval: "weekly", weekday: 0, hour: 14 }, monday + 15 * 3600)).toBe(monday + 14 * 3600);
+    expect(dcaSlot({ interval: "daily", weekday: 0, hour: 14 }, monday + 13 * 3600)).toBe(monday - 86_400 + 14 * 3600);
+  });
+});

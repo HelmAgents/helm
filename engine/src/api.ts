@@ -1,6 +1,7 @@
 // The engine's API: plain node:http, JSON, CORS open (every number here is public chain data). Reads answer from the
-// database and memory, account summaries from the chain with a short cache. Three writes exist: an agent's reason,
-// and a browser turning approval pushes on or off; none of them moves money or signs anything.
+// database and memory, account summaries from the chain with a short cache. The writes: an agent's reason, a browser
+// turning approval pushes on or off, and an owner's signed change to their account's Autopilot. None of them moves
+// money by itself; Autopilot trades only inside the account's on-chain rules, like any agent.
 import { createServer, type IncomingMessage, type ServerResponse } from "node:http";
 import type { PublicClient } from "viem";
 import { HelmAccountAbi, ERC20_ABI, KNOWN_TOKENS, NATIVE, WETH, USDG, bytes32ToLabel, explain, quoteAll, readPrices, priceFor, PRESETS, type Rules, type PresetName, lookalikeOf, contractSaysFake, parseUnits } from "@helmprotocol/sdk";
@@ -10,6 +11,7 @@ import { acceptReason, ReasonError, queueRows, tradeRows } from "./reasons.js";
 import { accountAlerts } from "./alerts.js";
 import { holdLines } from "./history.js";
 import { publicStats } from "./stats.js";
+import { AutopilotError } from "./autopilot/index.js";
 
 export class HttpError extends Error {
   constructor(
@@ -122,6 +124,24 @@ export function routes(app: App): Route[] {
     { method: "GET", path: /^\/api\/accounts\/(0x[0-9a-fA-F]{40})\/agents$/, handler: (_r, _u, [a]) => ({ agents: app.performance.agents(address(a)) }) },
     { method: "GET", path: /^\/api\/accounts\/(0x[0-9a-fA-F]{40})\/series$/, handler: (_r, url, [a]) => app.performance.series(address(a), int(url, "days", 30, 1, 365), app.chainNow()) },
     { method: "GET", path: /^\/api\/accounts\/(0x[0-9a-fA-F]{40})\/events$/, handler: (_r, url, [a]) => ({ events: app.db.prepare("SELECT block, time, name, args, tx FROM events WHERE account = ? ORDER BY block DESC, log_index DESC LIMIT ?").all(address(a), int(url, "limit", 100, 1, 1000)) }) },
+    // Autopilot: reads are public; the one write takes a change signed by the account's owner (src/autopilot/auth.ts)
+    { method: "GET", path: /^\/api\/autopilot$/, handler: () => app.autopilot.info() },
+    { method: "GET", path: /^\/api\/accounts\/(0x[0-9a-fA-F]{40})\/autopilot$/, handler: (_r, _u, [a]) => cached(`ap:${a!.toLowerCase()}`, 2_000, () => app.autopilot.view(address(a))) },
+    { method: "GET", path: /^\/api\/accounts\/(0x[0-9a-fA-F]{40})\/autopilot\/runs$/, handler: (_r, url, [a]) => ({ runs: app.autopilot.runs(address(a), int(url, "limit", 50, 1, 200), app.chainNow()), now: app.chainNow() }) },
+    {
+      method: "POST",
+      path: /^\/api\/accounts\/(0x[0-9a-fA-F]{40})\/autopilot$/,
+      handler: async (_r, _u, [a], body) => {
+        try {
+          const out = await app.autopilot.write(address(a), body);
+          cache.delete(`ap:${a!.toLowerCase()}`);
+          return out;
+        } catch (e) {
+          if (e instanceof AutopilotError) throw new HttpError(e.status, e.message);
+          throw e;
+        }
+      },
+    },
     { method: "GET", path: /^\/api\/stats$/, handler: () => cached("stats", 15_000, async () => publicStats(app.db)) },
     { method: "GET", path: /^\/api\/holds$/, handler: (_r, url) => ({ holds: holdLines(app.db, int(url, "days", 30, 1, 90)) }) },
     { method: "GET", path: /^\/api\/compare$/, handler: () => ({ makers: app.performance.makers(), agents: app.performance.agents().slice(0, 50) }) },
