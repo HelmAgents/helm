@@ -70,7 +70,7 @@ POST /api/accounts/{account}/autopilot        a change signed by the owner
 ```
 
 The body of a change: `action` (`enable`, `disable`, `set`, `pause`, `resume`, `delete`), `payload`, `nonce`,
-`expires` and `signature`. The SDK builds the message to sign:
+`expires` and `signature`. The SDK in this repository (packages/sdk, in the next npm release) builds the message to sign:
 
 ```ts
 import { autopilotMessage, autopilotNonce } from "@helmprotocol/sdk";
